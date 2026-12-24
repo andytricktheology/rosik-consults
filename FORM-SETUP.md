@@ -1,15 +1,15 @@
 # Refer a Debt Form → info@rosikconsultsltd.com
 
-Cloudflare Pages cannot send email on its own. Pages Functions run on Workers, which
-have **no SMTP** — so the form posts to a small server-side function
-(`functions/api/refer-a-debt.ts`) that relays the submission through an email API.
+Cloudflare's edge runtime has no SMTP, so the form posts to `/api/refer-a-debt` on the
+site's **Cloudflare Worker** (`src/worker.ts`), which validates the submission and relays
+it through an email API (Resend).
 
 That's exactly what this project already does. You only need to add credentials.
 
 ## How the flow works
 
 ```
-Browser  ──POST multipart/form-data──►  /api/refer-a-debt  (Cloudflare Function)
+Browser  ──POST multipart/form-data──►  /api/refer-a-debt  (Cloudflare Worker)
                                               │
                                               ├─ validates required fields
                                               ├─ rejects bots (honeypot + min fill time + optional Turnstile)
@@ -30,7 +30,7 @@ The original image is attached to the email.
 | Brevo / SendGrid / Postmark | ✅ Work fine — swap the `fetch` URL in the function |
 
 Resend is the shortest path. If you prefer Brevo or SendGrid, only the final `fetch()`
-block in `functions/api/refer-a-debt.ts` needs to change.
+block in `src/shared/refer-a-debt.ts` needs to change.
 
 ---
 
@@ -55,9 +55,9 @@ block in `functions/api/refer-a-debt.ts` needs to change.
 Resend → **API Keys → Create API Key** → permission **Sending access** → copy the key
 (it starts with `re_` and is shown only once).
 
-### 3. Add environment variables in Cloudflare Pages
+### 3. Add environment variables in Cloudflare (Workers project)
 
-Cloudflare dashboard → **Workers & Pages** → your Pages project → **Settings →
+Cloudflare dashboard → **Workers & Pages** → your Worker (`rosik-consults`) → **Settings →
 Variables and Secrets** → **Add**:
 
 | Variable | Value | Type |
@@ -79,7 +79,7 @@ Submit the live form once with a real photo attached. Check:
 - the image is attached,
 - clicking **Reply** addresses the referrer, not `website@…`.
 
-If it fails, open **Pages → Deployments → Functions → Logs** and look for
+If it fails, open **Workers & Pages → your Worker → Logs** and look for
 `refer-a-debt:` lines.
 
 ---
@@ -92,7 +92,7 @@ privacy-friendly CAPTCHA that usually completes without any user interaction):
 
 1. Cloudflare dashboard → **Turnstile → Add widget** for `rosikconsultsltd.com`.
 2. Copy the **Site Key** and **Secret Key**.
-3. Add `TURNSTILE_SECRET` as a secret in Pages (see table above).
+3. Add `TURNSTILE_SECRET` as a secret in the Worker's variables (see table above).
 4. Add the widget into the form in `src/pages/refer-a-debt.astro`, just above the submit button:
 
 ```html
@@ -120,7 +120,8 @@ no code change needed.
 Alternatives, in order of preference:
 
 1. **Formspree / Web3Forms / Basin** — paste your form `action` URL into
-   `src/pages/refer-a-debt.astro` and delete `functions/api/refer-a-debt.ts`.
+   `src/pages/refer-a-debt.astro` and remove the `/api/refer-a-debt` routing from
+   `src/worker.ts` (replace `src/shared/refer-a-debt.ts` with a simple redirect).
    Web3Forms supports file uploads on its paid tier; check attachment limits first.
 2. **Keep the current WordPress page live** just for referrals while the new static
    site takes over everything else — not recommended, it defeats the point.
