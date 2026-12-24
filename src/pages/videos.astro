@@ -17,14 +17,10 @@ import Icon from '../components/Icon.astro';
       <div class="grid-2">
         <article class="card reveal" style="overflow:hidden;">
           <div style="position:relative;aspect-ratio:16/9;background:var(--rcl-navy-dark);overflow:hidden;">
-            <img src="/images/award-1.png" alt="Rosik Consults Limited Awards Video thumbnail" style="width:100%;height:100%;object-fit:cover;opacity:0.45;" />
-            <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem;text-align:center;color:#fff;">
-              <Icon name="award" size={40} />
-              <strong style="margin-top:0.65rem;font-family:var(--font-display);font-size:1.1rem;">Awards Video Slot Ready</strong>
-              <span style="font-size:0.86rem;color:var(--rcl-ice);max-width:340px;margin-top:0.35rem;">
-                Original file (<code>Rosikconsultslimited-Video.mp4</code>) returned HTTP 404 on the WordPress server. Upload the MP4 or link YouTube/Cloudflare Stream here.
-              </span>
-            </div>
+            <video controls preload="metadata" playsinline poster="/images/award-1.png" style="width:100%;height:100%;object-fit:contain;display:block;">
+              <source src="/videos/Rosikconsultslimited-Video.mp4" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
           </div>
           <div style="padding:1.4rem 1.6rem;">
             <span class="tag">Awards</span>
