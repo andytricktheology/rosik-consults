@@ -21,7 +21,11 @@ npm run preview    # preview the production build
    - **Framework preset:** `Astro`
    - **Build command:** `npm run build`
    - **Build output directory:** `dist`
-   - **Node version env var:** `NODE_VERSION = 20` (or newer)
+   - **Deploy command:** *(leave blank — Pages projects have no deploy command; do NOT add `wrangler deploy` here)*
+   - **Node version:** the `.node-version` file in the repo pins the build to Node 22 (Astro 7 requires Node ≥ 22.23.4 — do NOT set a `NODE_VERSION` variable below 22; if one is already set in the dashboard, delete it or set it to `22`)
+
+   > [!IMPORTANT]
+   > The repo root contains `wrangler.jsonc` for **local** `wrangler pages dev` only. It must NOT run in the Pages build — that only happens if `npx wrangler deploy` is set as the Deploy command. Keep the Deploy command field empty; the `functions/` folder (the refer-a-debt form handler) is deployed automatically with the site.
 4. In **Settings → Functions → Bindings** add the variables listed in [FORM-SETUP.md](./FORM-SETUP.md).
 5. Add the custom domain `rosikconsultsltd.com`.
 
