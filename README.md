@@ -44,6 +44,7 @@ npx wrangler pages deploy dist --project-name rosik-consults
 | `public/docs/` | `ways-of-enforcing-court-judgement.pdf` (original, byte-identical) |
 | `functions/api/refer-a-debt.ts` | Cloudflare Pages Function → emails the form to info@rosikconsultsltd.com |
 | `public/_redirects` | 301s for legacy WordPress URLs |
+| `.node-version` | Pins the Cloudflare Pages build to Node 22 (Astro 7 requires Node ≥ 22.23.4) |
 
 ## Notes / follow-ups
 
