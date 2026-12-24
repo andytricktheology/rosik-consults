@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+---
+<BaseLayout title="Financial Advice — Rosik Consults Limited">
+  <PageHero
+    eyebrow="Services"
+    title="Financial Advice"
+    subtitle="Strategic investment and financial guidance tailored to secure your future growth."
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Services', href: '/services/' }, { label: 'Financial Advice' }]}
+  />
+
+  <section class="section section--soft">
+    <div class="container" style="max-width:940px;">
+      <article class="prose-card prose reveal">
+        <img
+          src="/images/service-finance.jpg"
+          alt="Financial and investment advisory"
+          style="width:100%;height:300px;object-fit:cover;border-radius:var(--radius-md);margin-bottom:2rem;"
+        />
+        <p>
+          We offer investment and financial advice to the public relative to insurance, stocks, bonds, fixed deposits and treasury bills etc.
+        </p>
+        <p>
+          We are sure that our advice can guarantee you future success and have never failed our clients.
+        </p>
+
+        <h2>Advisory Areas</h2>
+        <div class="grid-3" style="margin-top:1.25rem;">
+          {['Insurance', 'Stocks', 'Bonds', 'Fixed Deposits', 'Treasury Bills', 'Liquidity Planning'].map((item) => (
+            <div style="display:flex;align-items:center;gap:0.65rem;padding:1rem 1.1rem;background:var(--rcl-ice-soft);border-radius:var(--radius-sm);border-top:3px solid var(--rcl-blue-bright);">
+              <Icon name="trend" size={18} class="chk" />
+              <span style="font-weight:700;color:var(--rcl-navy);">{item}</span>
+            </div>
+          ))}
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <CtaBand
+    eyebrow="Plan With Confidence"
+    title="Speak With Our Financial Advisors"
+    description="Get clear, practical guidance on investments, treasury instruments, and liquidity management."
+    primaryLabel="Contact Us Today"
+    primaryHref="/contact/"
+  />
+</BaseLayout>
+<style>
+  :global(.chk) { color: var(--rcl-blue-bright); flex-shrink: 0; }
+</style>

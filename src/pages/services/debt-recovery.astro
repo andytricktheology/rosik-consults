@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+import { RECOVERY_TIERS } from '../../data/site';
+---
+<BaseLayout title="Debt Recovery — Rosik Consults Limited">
+  <PageHero
+    eyebrow="Flagship Service"
+    title="Debt Recovery"
+    subtitle="No Win, No Commission. No Recovery, No Fees. We prefinance the collection across all 16 regions of Ghana."
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Services', href: '/services/' }, { label: 'Debt Recovery' }]}
+  />
+
+  <section class="section section--soft">
+    <div class="container">
+      <div class="prose-card prose reveal" style="max-width:960px;margin:0 auto 3rem;">
+        <p>
+          The prime focus of our company is to assist individuals and companies in retrieving their hard-earned money from their debtors. We rely on a <strong>“No Win, No Commission”</strong> or <strong>“No Recovery, No Fees”</strong> basis for our debt recovery businesses and pre-finance the collection.
+        </p>
+        <p>
+          Rosik Consults Ltd. (RCL) has four (4) tiers of approaches to debt recovery: <strong>task force, administration, legal, and execution</strong>. We have experienced case managers, investigators, and lawyers who have experience in debt recovery, and our pragmatic solutions have never failed, as we always preempt the actions of defaulters and courtrooms for speedy debt recovery.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.85rem;margin-top:1.75rem;">
+          <a class="btn btn--primary" href="/refer-a-debt/">
+            Refer a Defaulter Now! <Icon name="arrow-right" size={17} />
+          </a>
+          <a class="btn btn--outline" href="/2025/04/06/1508/">
+            <Icon name="file-text" size={16} /> Court Judgment Enforcement PDF
+          </a>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        {RECOVERY_TIERS.map((tier, idx) => (
+          <div class={`card reveal reveal-delay-${idx + 1}`} style="padding:1.75rem;border-top:4px solid var(--rcl-red);">
+            <div style="font-family:var(--font-display);font-weight:800;font-size:1.5rem;color:var(--rcl-blue-bright);margin-bottom:0.45rem;">{tier.step}</div>
+            <h3 style="color:var(--rcl-navy);font-size:1.2rem;margin-bottom:0.5rem;">{tier.title}</h3>
+            <p style="font-size:0.93rem;margin:0;">{tier.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

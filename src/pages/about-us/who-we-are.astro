@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { CORE_VALUES } from '../../data/site';
+---
+<BaseLayout title="Who We Are — Rosik Consults Limited">
+  <PageHero
+    eyebrow="About Us"
+    title="Who We Are"
+    subtitle="Customer-focused debt recovery and multidisciplinary consulting across Ghana."
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'About Us', href: '/about-us/' }, { label: 'Who We Are' }]}
+  />
+
+  <section class="section section--soft">
+    <div class="container" style="max-width:920px;">
+      <article class="prose-card prose reveal">
+        <p>
+          Rosik Consults Limited commenced operations in the country after obtaining its business registration documentations from registrar general department in 2021. The company’s primary focus and commitment to developing deep relationships with customers have driven its growth in recent years.
+        </p>
+        <p>
+          Rosik Consults Limited (RCL) undertakes the services of <strong>Debt Recovery, Accounting, Auditing, Financial Advices, Credit Management, HR and Management Consulting, Legal Services and Corporate Training</strong>.
+        </p>
+        <p>
+          RCL is focused on providing exceptional services that affords clients with convenience whiles meeting their needs. This has informed the company’s continuous investment into technology to provide safe and secure operations and also improve customer experience.
+        </p>
+        <p>
+          To further carve its niche as a customer focused and a model service company, RCL adopted the <strong>Customer First Model</strong> where customers have the advantage of a one stop shop service.
+        </p>
+        <p>
+          Rosik Consults Limited helps customers to retrieve their hard-earned money from their debtors to augment their working capital and liquidity status.
+        </p>
+
+        <h2>Our Corporate Values</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:0.55rem;margin-top:0.85rem;">
+          {CORE_VALUES.map((v) => (
+            <span class="tag" style="font-size:0.82rem;padding:0.42rem 0.9rem;">{v}</span>
+          ))}
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:0.85rem;margin-top:2rem;">
+          <a class="btn btn--blue" href="/about-us/our-vision/">Our Vision</a>
+          <a class="btn btn--outline" href="/about-us/our-mission/">Our Mission</a>
+          <a class="btn btn--outline" href="/2023/06/21/executive-directors-message-full/">Executive Director's Message</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

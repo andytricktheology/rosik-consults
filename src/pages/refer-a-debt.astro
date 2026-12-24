@@ -1,0 +1,836 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { SITE } from '../data/site';
+---
+<BaseLayout
+  title="Refer a Debt — Rosik Consults Limited"
+  description="Submit a defaulting debt case to Rosik Consults Limited for professional recovery on a no win, no commission basis."
+>
+  <PageHero
+    eyebrow="Start Recovery"
+    title="Refer a Debt"
+    subtitle="Share the details of the defaulter and your case. We prefinance the recovery — if we fail, we lose."
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Refer a Debt' }]}
+  />
+
+  <section class="section section--soft">
+    <div class="container">
+      <div class="refer-layout">
+        <!-- Info / trust sidebar -->
+        <aside class="refer-aside">
+          <div class="card reveal" style="padding:1.85rem;margin-bottom:1.5rem;">
+            <span class="eyebrow">Why Refer to RCL</span>
+            <h2 style="font-size:1.35rem;color:var(--rcl-navy);margin-bottom:1.15rem;">No Recovery, No Commission</h2>
+            <ul class="refer-points">
+              <li><Icon name="check-circle" size={18} class="rp-ic" /><span>We prefinance the entire recovery process — you pay nothing unless we recover.</span></li>
+              <li><Icon name="check-circle" size={18} class="rp-ic" /><span>98.4% recovery success rate recorded in 2022 (GH¢210.6M of GH¢214M).</span></li>
+              <li><Icon name="check-circle" size={18} class="rp-ic" /><span>Debtors pay directly into <strong>your</strong> account — never ours.</span></li>
+              <li><Icon name="check-circle" size={18} class="rp-ic" /><span>Compliant with the Borrowers and Lenders Act, 2020 (Act 1052).</span></li>
+              <li><Icon name="check-circle" size={18} class="rp-ic" /><span>18 experienced lawyers, plus investigators and case managers.</span></li>
+              <li><Icon name="check-circle" size={18} class="rp-ic" /><span>Coverage across all 16 regions of Ghana.</span></li>
+            </ul>
+          </div>
+
+          <div class="card reveal reveal-delay-1" style="padding:1.85rem;background:var(--grad-navy);border:0;color:#fff;">
+            <h3 style="color:#fff;font-size:1.1rem;margin-bottom:0.85rem;">Prefer to talk first?</h3>
+            <p style="font-size:0.92rem;color:rgba(241,245,249,0.85);margin-bottom:1.15rem;">
+              Our team is available to discuss your case confidentially.
+            </p>
+            <div style="display:flex;flex-direction:column;gap:0.6rem;font-size:0.92rem;">
+              <a href={SITE.phones[0].href} style="color:#fff;display:flex;align-items:center;gap:0.5rem;">
+                <Icon name="phone" size={16} /> {SITE.phones[0].label}
+              </a>
+              <a href={`mailto:${SITE.email}`} style="color:#a8dcff;display:flex;align-items:center;gap:0.5rem;">
+                <Icon name="mail" size={16} /> {SITE.email}
+              </a>
+              <a href={SITE.phones[1].waHref} target="_blank" rel="noopener noreferrer" style="color:#fff;display:flex;align-items:center;gap:0.5rem;">
+                <Icon name="whatsapp" size={16} /> WhatsApp {SITE.phones[1].label}
+              </a>
+            </div>
+          </div>
+        </aside>
+
+        <!-- The Form -->
+        <div class="refer-form-wrap card reveal reveal-delay-1">
+          <div class="refer-form-head">
+            <h2>Debt Referral Form</h2>
+            <p>Fields marked <span class="req-mark">*</span> are required. Your information is treated in strict confidence.</p>
+          </div>
+
+          <form
+            id="refer-form"
+            class="refer-form"
+            action="/api/refer-a-debt"
+            method="POST"
+            enctype="multipart/form-data"
+            novalidate
+          >
+            <!-- Honeypot (hidden from humans & screen readers) -->
+            <div class="hp-field" aria-hidden="true">
+              <label for="company-website">Company website</label>
+              <input type="text" id="company-website" name="company_website" tabindex="-1" autocomplete="off" />
+            </div>
+            <input type="hidden" name="form_loaded_at" id="form_loaded_at" value="" />
+            <input type="hidden" name="page_url" value="https://rosikconsultsltd.com/refer-a-debt/" />
+
+            <!-- ============ SECTION 1 : DEFAULTER'S DETAILS ============ -->
+            <fieldset class="ffs">
+              <legend class="ffs-legend">
+                <span class="ffs-badge">1</span>
+                <span>Defaulter's Details</span>
+              </legend>
+
+              <div class="frow">
+                <div class="fgroup">
+                  <label class="flabel" for="upload-1">Upload Picture</label>
+                  <div class="fhelp">Optional — a photo of the defaulter (JPG, PNG, WEBP, GIF, HEIC · max 8MB)</div>
+                  <label class="fdrop" for="upload-1" id="upload-drop">
+                    <Icon name="upload" size={22} class="fdrop-ic" />
+                    <span id="upload-label">Choose File</span>
+                    <span class="fdrop-hint">Click to browse</span>
+                  </label>
+                  <input
+                    class="visually-hidden"
+                    type="file"
+                    id="upload-1"
+                    name="upload-1"
+                    accept=".jpg,.jpeg,.jpe,.gif,.png,.webp,.heic,image/jpeg,image/gif,image/png,image/webp,image/heic"
+                  />
+                  <div class="fpreview" id="upload-preview" hidden>
+                    <img id="upload-thumb" alt="Selected defaulter photo preview" />
+                    <button type="button" class="fremove" id="upload-remove" aria-label="Remove selected picture">Remove</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="frow frow--name">
+                <div class="fgroup fgroup--prefix">
+                  <label class="flabel" for="name-2-prefix">Prefix</label>
+                  <select class="finput" id="name-2-prefix" name="name-2-prefix">
+                    <option value="Mr." selected>Mr.</option>
+                    <option value="Mrs.">Mrs.</option>
+                    <option value="Ms.">Ms.</option>
+                    <option value="Mx.">Mx.</option>
+                    <option value="Miss">Miss</option>
+                    <option value="Dr.">Dr.</option>
+                    <option value="Prof.">Prof.</option>
+                  </select>
+                </div>
+                <div class="fgroup">
+                  <label class="flabel" for="name-2-first-name">First Name <span class="req-mark">*</span></label>
+                  <input class="finput" type="text" id="name-2-first-name" name="name-2-first-name" placeholder="E.g. John" required autocomplete="given-name" />
+                  <span class="ferror" data-error-for="name-2-first-name"></span>
+                </div>
+                <div class="fgroup">
+                  <label class="flabel" for="name-2-middle-name">Middle Name</label>
+                  <input class="finput" type="text" id="name-2-middle-name" name="name-2-middle-name" placeholder="E.g. Kofi" autocomplete="additional-name" />
+                </div>
+                <div class="fgroup">
+                  <label class="flabel" for="name-2-last-name">Last Name</label>
+                  <input class="finput" type="text" id="name-2-last-name" name="name-2-last-name" placeholder="E.g. Darkei" autocomplete="family-name" />
+                </div>
+              </div>
+
+              <div class="frow">
+                <div class="fgroup fgroup--full">
+                  <label class="flabel" for="address-1-street_address">Full Address</label>
+                  <input class="finput" type="text" id="address-1-street_address" name="address-1-street_address" placeholder="E.g. 42 Olympic Road, Kokomlemle" autocomplete="street-address" />
+                </div>
+              </div>
+
+              <div class="frow frow--2">
+                <div class="fgroup">
+                  <label class="flabel" for="address-1-city">City</label>
+                  <input class="finput" type="text" id="address-1-city" name="address-1-city" placeholder="E.g. Accra" autocomplete="address-level2" />
+                </div>
+                <div class="fgroup">
+                  <label class="flabel" for="address-1-state">Region</label>
+                  <input class="finput" type="text" id="address-1-state" name="address-1-state" placeholder="E.g. Greater Accra" autocomplete="address-level1" />
+                </div>
+              </div>
+
+              <div class="frow frow--amount">
+                <div class="fgroup fgroup--amount">
+                  <label class="flabel" for="number-1">Amount Owed <span class="req-mark">*</span></label>
+                  <input
+                    class="finput"
+                    type="text"
+                    inputmode="decimal"
+                    id="number-1"
+                    name="number-1"
+                    placeholder="E.g. Gh¢100,000.00"
+                    required
+                  />
+                  <span class="ferror" data-error-for="number-1"></span>
+                </div>
+                <div class="fgroup fgroup--currency">
+                  <label class="flabel" for="select-1">Currency</label>
+                  <select class="finput" id="select-1" name="select-1">
+                    <option value="Gh¢" selected>Gh¢</option>
+                    <option value="$">$</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="frow frow--2">
+                <div class="fgroup">
+                  <label class="flabel" for="email-1">Email Address <span class="req-mark">*</span></label>
+                  <input class="finput" type="email" id="email-1" name="email-1" placeholder="E.g. Kojo@Dakie.com" required autocomplete="email" />
+                  <span class="fhelp">Defaulter's email address, if known</span>
+                  <span class="ferror" data-error-for="email-1"></span>
+                </div>
+                <div class="fgroup">
+                  <label class="flabel" for="date-1">Defaulted Since</label>
+                  <input class="finput" type="date" id="date-1" name="date-1" min="1926-01-01" max="2126-12-31" />
+                  <span class="fhelp">Approximate date the debt became overdue</span>
+                </div>
+              </div>
+
+              <div class="frow">
+                <div class="fgroup fgroup--full">
+                  <label class="flabel" for="phone-2">Phone Number</label>
+                  <input class="finput" type="tel" id="phone-2" name="phone-2" placeholder="E.g. +233 300 400 500" autocomplete="tel" />
+                  <span class="fhelp">Defaulter's contact number</span>
+                </div>
+              </div>
+
+              <div class="frow">
+                <div class="fgroup fgroup--full">
+                  <label class="flabel" for="textarea-1">Any Other Details</label>
+                  <textarea class="finput" id="textarea-1" name="textarea-1" rows="4" placeholder="Any other details — loan agreement terms, guarantors, previous follow-ups, documentation available…"></textarea>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- ============ SECTION 2 : YOUR DETAILS ============ -->
+            <fieldset class="ffs">
+              <legend class="ffs-legend">
+                <span class="ffs-badge">2</span>
+                <span>Your Details</span>
+              </legend>
+
+              <div class="frow frow--name-tight">
+                <div class="fgroup">
+                  <label class="flabel" for="name-3-first-name">First Name <span class="req-mark">*</span></label>
+                  <input class="finput" type="text" id="name-3-first-name" name="name-3-first-name" placeholder="E.g. John" required autocomplete="given-name" />
+                  <span class="ferror" data-error-for="name-3-first-name"></span>
+                </div>
+                <div class="fgroup">
+                  <label class="flabel" for="name-3-middle-name">Middle Name</label>
+                  <input class="finput" type="text" id="name-3-middle-name" name="name-3-middle-name" placeholder="E.g. Kofi" />
+                </div>
+                <div class="fgroup">
+                  <label class="flabel" for="name-3-last-name">Last Name</label>
+                  <input class="finput" type="text" id="name-3-last-name" name="name-3-last-name" placeholder="E.g. Darkei" autocomplete="family-name" />
+                </div>
+              </div>
+
+              <div class="frow frow--2">
+                <div class="fgroup">
+                  <label class="flabel" for="phone-1">Phone Number</label>
+                  <input class="finput" type="tel" id="phone-1" name="phone-1" placeholder="E.g. +233 300 400 500" autocomplete="tel" />
+                  <span class="fhelp">Best number to reach you on</span>
+                </div>
+                <div class="fgroup">
+                  <label class="flabel" for="email-2">Email Address <span class="req-mark">*</span></label>
+                  <input class="finput" type="email" id="email-2" name="email-2" placeholder="E.g. Kojo@Dakie.com" required autocomplete="email" />
+                  <span class="fhelp">We'll send confirmation and case updates here</span>
+                  <span class="ferror" data-error-for="email-2"></span>
+                </div>
+              </div>
+
+              <div class="frow">
+                <label class="fconsent" for="consent-1">
+                  <input type="checkbox" id="consent-1" name="consent-1" value="yes" />
+                  <span>
+                    Yes, I agree to the <a href="/privacy-policy/">privacy policy</a> and <a href="/terms-and-conditions/">terms and conditions</a> of Rosik Consult Limited.
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- ============ SUBMIT ============ -->
+            <div class="fsubmit-row">
+              <button type="submit" class="btn btn--primary fsubmit" id="refer-submit">
+                <span id="refer-submit-text">Submit Details</span>
+                <Icon name="arrow-right" size={18} />
+              </button>
+              <p class="fnote">
+                <Icon name="lock" size={14} /> Submitted securely to <strong>{SITE.email}</strong>
+              </p>
+            </div>
+
+            <!-- Status messages -->
+            <div class="fstatus" id="refer-status" role="status" aria-live="polite" hidden></div>
+
+            <!-- Success panel -->
+            <div class="fsuccess" id="refer-success" hidden>
+              <div class="fsuccess__ic"><Icon name="check-circle" size={40} /></div>
+              <h3>Referral Received — Thank You</h3>
+              <p>
+                Your case details have been sent to our recovery team. A Rosik Consults case manager will review
+                the information and contact you within one business day.
+              </p>
+              <p style="font-size:0.9rem;color:var(--text-muted);">
+                Need to speak with someone urgently? Call
+                <a href={SITE.phones[0].href}><strong>{SITE.phones[0].label}</strong></a>.
+              </p>
+              <div style="display:flex;flex-wrap:wrap;gap:0.75rem;justify-content:center;margin-top:1rem;">
+                <a class="btn btn--blue" href="/services/debt-recovery/">Our Recovery Process</a>
+                <a class="btn btn--outline" href="/">Back to Home</a>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .refer-layout {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+  @media (min-width: 1024px) {
+    .refer-layout { grid-template-columns: 340px 1fr; gap: 2.5rem; }
+    .refer-aside { position: sticky; top: calc(var(--header-h) + 1.5rem); }
+  }
+  .refer-points {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+  .refer-points li {
+    display: flex;
+    gap: 0.6rem;
+    font-size: 0.93rem;
+    color: var(--text-body);
+    line-height: 1.55;
+  }
+  .refer-points :global(.rp-ic) {
+    color: var(--rcl-blue-bright);
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+
+  /* ---- Form shell ---- */
+  .refer-form-wrap { overflow: hidden; }
+  .refer-form-head {
+    padding: 1.85rem 1.85rem 1.5rem;
+    background: var(--grad-navy);
+    color: #fff;
+    position: relative;
+  }
+  .refer-form-head::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--rcl-sky), #fff, var(--rcl-red));
+  }
+  .refer-form-head h2 {
+    color: #fff;
+    font-size: 1.5rem;
+    margin: 0 0 0.35rem;
+  }
+  .refer-form-head p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: rgba(241, 245, 249, 0.85);
+  }
+  .req-mark { color: #fca5a5; font-weight: 800; }
+
+  .refer-form { padding: 1.85rem; }
+  @media (max-width: 560px) { .refer-form { padding: 1.25rem; } }
+
+  .hp-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  /* Fieldset grouping */
+  .ffs {
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1.5rem 1.35rem 1.25rem;
+    margin: 0 0 1.5rem;
+    background: #fff;
+  }
+  @media (max-width: 560px) { .ffs { padding: 1.15rem 1rem 1rem; } }
+  .ffs-legend {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0 0.55rem;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.08rem;
+    color: var(--rcl-navy);
+  }
+  .ffs-badge {
+    display: inline-grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--grad-brand);
+    color: #fff;
+    font-size: 0.82rem;
+    flex-shrink: 0;
+  }
+
+  /* Rows */
+  .frow {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .frow--2 { grid-template-columns: 1fr; }
+  @media (min-width: 620px) { .frow--2 { grid-template-columns: repeat(2, 1fr); } }
+
+  .frow--name { grid-template-columns: 1fr; }
+  @media (min-width: 560px) {
+    .frow--name { grid-template-columns: 110px repeat(3, 1fr); }
+  }
+  .frow--name-tight { grid-template-columns: 1fr; }
+  @media (min-width: 560px) {
+    .frow--name-tight { grid-template-columns: repeat(3, 1fr); }
+  }
+  .frow--amount { grid-template-columns: 1fr 130px; }
+
+  .fgroup { display: flex; flex-direction: column; min-width: 0; }
+  .fgroup--full { grid-column: 1 / -1; }
+
+  .flabel {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.86rem;
+    color: var(--rcl-navy);
+    margin-bottom: 0.4rem;
+  }
+  .fhelp {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 0.35rem;
+    line-height: 1.45;
+  }
+  .flabel + .fhelp { margin-top: -0.15rem; margin-bottom: 0.45rem; }
+
+  .finput {
+    width: 100%;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    color: var(--text-heading);
+    background: #f7f9fd;
+    border: 1.5px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    padding: 0.72rem 0.9rem;
+    transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  select.finput {
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23122878' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    padding-right: 2.25rem;
+    cursor: pointer;
+  }
+  textarea.finput { resize: vertical; min-height: 110px; line-height: 1.6; }
+  .finput::placeholder { color: #9aa6b8; }
+  .finput:hover { border-color: rgba(20, 90, 226, 0.34); }
+  .finput:focus {
+    outline: none;
+    background: #fff;
+    border-color: var(--rcl-blue-bright);
+    box-shadow: 0 0 0 4px rgba(20, 90, 226, 0.13);
+  }
+  .finput.is-invalid {
+    border-color: #e11d48;
+    background: #fff5f7;
+  }
+  .finput.is-invalid:focus {
+    box-shadow: 0 0 0 4px rgba(225, 29, 72, 0.14);
+  }
+  .ferror {
+    display: none;
+    font-size: 0.79rem;
+    font-weight: 600;
+    color: #be123c;
+    margin-top: 0.32rem;
+  }
+  .ferror.is-shown { display: block; }
+
+  /* File upload dropzone */
+  .fdrop {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    padding: 1.35rem 1rem;
+    border: 2px dashed rgba(20, 90, 226, 0.32);
+    border-radius: var(--radius-md);
+    background: rgba(238, 245, 255, 0.7);
+    cursor: pointer;
+    text-align: center;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .fdrop:hover, .fdrop.is-dragover {
+    border-color: var(--rcl-blue-bright);
+    background: rgba(20, 90, 226, 0.07);
+  }
+  .fdrop :global(.fdrop-ic) { color: var(--rcl-blue-bright); margin-bottom: 0.15rem; }
+  .fdrop span { font-family: var(--font-display); font-weight: 700; font-size: 0.9rem; color: var(--rcl-navy); }
+  .fdrop .fdrop-hint { font-family: var(--font-body); font-weight: 500; font-size: 0.78rem; color: var(--text-muted); }
+
+  .fpreview {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin-top: 0.85rem;
+    padding: 0.65rem;
+    border-radius: var(--radius-sm);
+    background: var(--rcl-ice-soft);
+    border: 1px solid var(--border-strong);
+  }
+  .fpreview[hidden] { display: none; }
+  .fpreview img {
+    width: 52px;
+    height: 52px;
+    border-radius: 8px;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+  .fremove {
+    margin-left: auto;
+    background: #fff;
+    border: 1px solid var(--border-strong);
+    color: #be123c;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.8rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+  }
+  .fremove:hover { background: #fff1f2; }
+
+  /* Consent */
+  .fconsent {
+    display: flex;
+    gap: 0.7rem;
+    align-items: flex-start;
+    font-size: 0.9rem;
+    color: var(--text-body);
+    cursor: pointer;
+    line-height: 1.55;
+    padding: 0.9rem 1rem;
+    background: var(--rcl-ice-soft);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+  }
+  .fconsent input {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    accent-color: var(--rcl-blue-bright);
+    cursor: pointer;
+  }
+
+  /* Submit */
+  .fsubmit-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    padding-top: 0.5rem;
+  }
+  .fsubmit { min-width: 210px; }
+  .fsubmit[disabled] { opacity: 0.68; cursor: not-allowed; transform: none; }
+  .fnote {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  /* Status */
+  .fstatus {
+    margin-top: 1.25rem;
+    padding: 0.95rem 1.15rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.55;
+  }
+  .fstatus[hidden] { display: none; }
+  .fstatus.is-error {
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+  }
+  .fstatus.is-info {
+    background: var(--rcl-ice-soft);
+    color: var(--rcl-navy);
+    border: 1px solid var(--border-strong);
+  }
+
+  /* Success */
+  .fsuccess {
+    text-align: center;
+    padding: 2.25rem 1.5rem;
+    border-radius: var(--radius-md);
+    background: linear-gradient(160deg, #f0fdf4, #ecfdf5);
+    border: 1px solid #bbf7d0;
+  }
+  .fsuccess[hidden] { display: none; }
+  .fsuccess__ic {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: #fff;
+    color: #16a34a;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 1.1rem;
+    box-shadow: 0 8px 24px rgba(22, 163, 74, 0.2);
+  }
+  .fsuccess h3 { color: #14532d; font-size: 1.4rem; margin-bottom: 0.6rem; }
+  .fsuccess p { color: #166534; font-size: 0.96rem; max-width: 520px; margin: 0 auto 0.75rem; }
+</style>
+
+<script>
+  const form = document.getElementById('refer-form') as HTMLFormElement | null;
+
+  if (form) {
+    const statusBox = document.getElementById('refer-status') as HTMLElement;
+    const successPanel = document.getElementById('refer-success') as HTMLElement;
+    const submitBtn = document.getElementById('refer-submit') as HTMLButtonElement;
+    const submitText = document.getElementById('refer-submit-text') as HTMLElement;
+    const fileInput = document.getElementById('upload-1') as HTMLInputElement;
+    const dropZone = document.getElementById('upload-drop') as HTMLElement;
+    const uploadLabel = document.getElementById('upload-label') as HTMLElement;
+    const preview = document.getElementById('upload-preview') as HTMLElement;
+    const thumb = document.getElementById('upload-thumb') as HTMLImageElement;
+    const removeBtn = document.getElementById('upload-remove') as HTMLButtonElement;
+    const loadedAt = document.getElementById('form_loaded_at') as HTMLInputElement;
+    const MAX_FILE_BYTES = 8 * 1024 * 1024;
+
+    loadedAt.value = String(Date.now());
+
+    /* ---------- File upload preview ---------- */
+    const showPreview = () => {
+      const file = fileInput?.files?.[0];
+      if (!file) {
+        preview.hidden = true;
+        if (uploadLabel) uploadLabel.textContent = 'Choose File';
+        return;
+      }
+      if (uploadLabel) uploadLabel.textContent = file.name;
+      if (file.size > MAX_FILE_BYTES) {
+        showStatus(`That image is ${(file.size / 1048576).toFixed(1)}MB. Please choose a file under 8MB.`, 'error');
+      } else {
+        hideStatus();
+      }
+      if (file.type.startsWith('image/')) {
+        const url = URL.createObjectURL(file);
+        thumb.src = url;
+        thumb.onload = () => URL.revokeObjectURL(url);
+        preview.hidden = false;
+      } else {
+        preview.hidden = true;
+      }
+    };
+
+    fileInput?.addEventListener('change', showPreview);
+    removeBtn?.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (fileInput) fileInput.value = '';
+      showPreview();
+    });
+
+    ['dragenter', 'dragover'].forEach((ev) =>
+      dropZone?.addEventListener(ev, (e) => {
+        e.preventDefault();
+        dropZone.classList.add('is-dragover');
+      })
+    );
+    ['dragleave', 'drop'].forEach((ev) =>
+      dropZone?.addEventListener(ev, (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('is-dragover');
+      })
+    );
+    dropZone?.addEventListener('drop', (e) => {
+      const dt = (e as DragEvent).dataTransfer;
+      if (dt?.files?.length && fileInput) {
+        fileInput.files = dt.files;
+        showPreview();
+      }
+    });
+
+    /* ---------- Status helpers ---------- */
+    function showStatus(msg: string, kind: 'error' | 'info' = 'error') {
+      if (!statusBox) return;
+      statusBox.textContent = msg;
+      statusBox.className = `fstatus ${kind === 'error' ? 'is-error' : 'is-info'}`;
+      statusBox.hidden = false;
+    }
+    function hideStatus() {
+      if (statusBox) statusBox.hidden = true;
+    }
+
+    /* ---------- Validation ---------- */
+    const setFieldError = (name: string, message: string) => {
+      const input = form.querySelector<HTMLInputElement>(`[name="${name}"]`);
+      const errEl = form.querySelector<HTMLElement>(`[data-error-for="${name}"]`);
+      if (input) input.classList.toggle('is-invalid', Boolean(message));
+      if (errEl) {
+        errEl.textContent = message;
+        errEl.classList.toggle('is-shown', Boolean(message));
+      }
+    };
+
+    const validate = (): boolean => {
+      let firstInvalid: HTMLElement | null = null;
+
+      const check = (name: string, message: string) => {
+        const input = form.querySelector<HTMLInputElement>(`[name="${name}"]`);
+        const value = (input?.value || '').trim();
+        if (!value) {
+          setFieldError(name, message);
+          if (!firstInvalid && input) firstInvalid = input;
+          return false;
+        }
+        setFieldError(name, '');
+        return true;
+      };
+
+      check('name-2-first-name', "Please enter the defaulter's first name.");
+      check('number-1', 'Please enter the amount owed.');
+      check('name-3-first-name', 'Please enter your first name.');
+
+      // Email validation (both required email fields)
+      const emailOk = (name: string) => {
+        const input = form.querySelector<HTMLInputElement>(`[name="${name}"]`);
+        const value = (input?.value || '').trim();
+        const re = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+        if (!value) {
+          setFieldError(name, 'Please enter an email address.');
+          if (!firstInvalid && input) firstInvalid = input;
+          return false;
+        }
+        if (!re.test(value)) {
+          setFieldError(name, 'That email address does not look valid.');
+          if (!firstInvalid && input) firstInvalid = input;
+          return false;
+        }
+        setFieldError(name, '');
+        return true;
+      };
+      emailOk('email-1');
+      emailOk('email-2');
+
+      if (firstInvalid) {
+        firstInvalid.focus({ preventScroll: true });
+        firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        showStatus('Please correct the highlighted fields and submit again.', 'error');
+        return false;
+      }
+      return true;
+    };
+
+    // Live-clear errors as the user types
+    form.addEventListener('input', (e) => {
+      const t = e.target as HTMLInputElement;
+      if (t?.name) setFieldError(t.name, '');
+    });
+
+    /* ---------- Submit ---------- */
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideStatus();
+
+      if (!validate()) return;
+
+      const file = fileInput?.files?.[0];
+      if (file && file.size > MAX_FILE_BYTES) {
+        showStatus('The picture is too large. Maximum size is 8MB.', 'error');
+        return;
+      }
+
+      // Anti-spam: honeypot + minimum fill time
+      const honeypot = form.querySelector<HTMLInputElement>('[name="company_website"]');
+      if (honeypot && honeypot.value.trim() !== '') return; // silently drop bots
+
+      const elapsed = Date.now() - Number(loadedAt.value || 0);
+      if (elapsed < 2500) {
+        showStatus('Please take a moment to review your details before submitting.', 'info');
+        return;
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        if (submitText) submitText.textContent = 'Sending…';
+      }
+      showStatus('Sending your referral securely…', 'info');
+
+      try {
+        const body = new FormData(form);
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body,
+          headers: { Accept: 'application/json' },
+        });
+
+        let data: any = {};
+        try { data = await res.json(); } catch { /* non-JSON */ }
+
+        if (!res.ok || data?.ok === false) {
+          throw new Error(data?.error || 'We could not send your referral right now.');
+        }
+
+        // Success
+        form.querySelectorAll<HTMLFieldSetElement>('.ffs').forEach((fs) => (fs.style.display = 'none'));
+        const submitRow = form.querySelector<HTMLElement>('.fsubmit-row');
+        if (submitRow) submitRow.style.display = 'none';
+        hideStatus();
+        if (successPanel) {
+          successPanel.hidden = false;
+          successPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        form.reset();
+      } catch (err) {
+        const msg =
+          err instanceof Error && err.message
+            ? err.message
+            : 'Something went wrong while sending your referral.';
+        showStatus(
+          `${msg} Please try again, or email us directly at info@rosikconsultsltd.com.`,
+          'error'
+        );
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          if (submitText) submitText.textContent = 'Submit Details';
+        }
+      }
+    });
+  }
+</script>

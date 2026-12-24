@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+---
+<BaseLayout title="Videos — Rosik Consults Limited">
+  <PageHero
+    eyebrow="Media Gallery"
+    title="Videos & TV Advertisements"
+    subtitle="Watch Rosik Consults Limited's awards highlights and official TV commercial."
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Videos' }]}
+  />
+
+  <section class="section section--soft">
+    <div class="container">
+      <div class="grid-2">
+        <article class="card reveal" style="overflow:hidden;">
+          <div style="position:relative;aspect-ratio:16/9;background:var(--rcl-navy-dark);overflow:hidden;">
+            <img src="/images/award-1.png" alt="Rosik Consults Limited Awards Video thumbnail" style="width:100%;height:100%;object-fit:cover;opacity:0.45;" />
+            <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem;text-align:center;color:#fff;">
+              <Icon name="award" size={40} />
+              <strong style="margin-top:0.65rem;font-family:var(--font-display);font-size:1.1rem;">Awards Video Slot Ready</strong>
+              <span style="font-size:0.86rem;color:var(--rcl-ice);max-width:340px;margin-top:0.35rem;">
+                Original file (<code>Rosikconsultslimited-Video.mp4</code>) returned HTTP 404 on the WordPress server. Upload the MP4 or link YouTube/Cloudflare Stream here.
+              </span>
+            </div>
+          </div>
+          <div style="padding:1.4rem 1.6rem;">
+            <span class="tag">Awards</span>
+            <h2 style="font-size:1.25rem;margin-top:0.65rem;color:var(--rcl-navy);">Rosik Consults Limited Awards Video</h2>
+            <p style="font-size:0.93rem;margin:0;color:var(--text-muted);">6th Ghana Credit Excellence Awards — Debt Collection Agency of the Year.</p>
+          </div>
+        </article>
+
+        <article class="card reveal reveal-delay-1" style="overflow:hidden;">
+          <div style="position:relative;aspect-ratio:16/9;background:var(--rcl-navy-dark);overflow:hidden;">
+            <img src="/images/tv-ad-poster.jpg" alt="Rosik Consults Limited TV Ad poster" style="width:100%;height:100%;object-fit:cover;opacity:0.55;" />
+            <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem;text-align:center;color:#fff;background:rgba(7,18,56,0.48);">
+              <Icon name="youtube" size={40} />
+              <strong style="margin-top:0.65rem;font-family:var(--font-display);font-size:1.1rem;">TV Ad Video Slot Ready</strong>
+              <span style="font-size:0.86rem;color:var(--rcl-ice);max-width:340px;margin-top:0.35rem;">
+                Original file (<code>WhatsApp-Video-2025-03-16-at-10.07.30-AM.mp4</code>, ~15.8 MB) returned HTTP 404 on the WordPress server. Re-upload MP4 or embed via Cloudflare Stream/YouTube.
+              </span>
+            </div>
+          </div>
+          <div style="padding:1.4rem 1.6rem;">
+            <span class="tag tag--red">Commercial</span>
+            <h2 style="font-size:1.25rem;margin-top:0.65rem;color:var(--rcl-navy);">Rosik Consults Limited TV Ad</h2>
+            <p style="font-size:0.93rem;margin:0;color:var(--text-muted);">Official brand commercial (original duration: 2:10).</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

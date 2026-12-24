@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import PageHero from '../../../../components/PageHero.astro';
+import CtaBand from '../../../../components/CtaBand.astro';
+---
+<BaseLayout
+  title="The Best Debt Recovery Company in Ghana — Rosik Consults Limited"
+  description="Award gallery celebrating Rosik Consults Limited as Best Debt Recovery Company in Ghana (2025)."
+  ogImage="/images/award-1.png"
+>
+  <PageHero
+    eyebrow="Awards • January 30, 2026"
+    title="The Best Debt Recovery Company in Ghana"
+    subtitle="6th Ghana Credit Excellence Awards — Debt Collection Agency of the Year."
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Insights', href: '/blog/' }, { label: 'Awards' }]}
+  />
+
+  <section class="section section--soft">
+    <div class="container" style="max-width:1000px;">
+      <div class="prose-card reveal">
+        <div class="grid-3" style="margin-bottom:2rem;">
+          <figure style="margin:0;">
+            <img src="/images/award-1.png" alt="Rosik Consults Limited — Best Debt Recovery Company in Ghana" style="width:100%;border-radius:var(--radius-md);box-shadow:var(--shadow-md);" />
+          </figure>
+          <figure style="margin:0;">
+            <img src="/images/award-2.jpg" alt="6th Ghana Credit Excellence Awards certificate" style="width:100%;border-radius:var(--radius-md);box-shadow:var(--shadow-md);" />
+          </figure>
+          <figure style="margin:0;">
+            <img src="/images/award-3.jpg" alt="Rosik Consults Limited Award Trophy" style="width:100%;border-radius:var(--radius-md);box-shadow:var(--shadow-md);" />
+          </figure>
+        </div>
+
+        <p style="font-size:0.95rem;color:var(--text-muted);text-align:center;">
+          Note: The original awards video file (<code>Rosikconsultslimited-Video.mp4</code>) returned HTTP 404 on the WordPress server. Once uploaded or hosted on YouTube/Cloudflare Stream, it can be embedded directly on the <a href="/videos/">Videos page</a> and here.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

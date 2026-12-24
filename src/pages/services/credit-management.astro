@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+---
+<BaseLayout title="Credit Management — Rosik Consults Limited">
+  <PageHero
+    eyebrow="Services"
+    title="Credit Management"
+    subtitle="Protect your loan stock portfolio and minimize write-offs with robust credit frameworks."
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Services', href: '/services/' }, { label: 'Credit Management' }]}
+  />
+
+  <section class="section section--soft">
+    <div class="container" style="max-width:940px;">
+      <article class="prose-card prose reveal">
+        <img
+          src="/images/service-credit.jpg"
+          alt="Credit Management consulting"
+          style="width:100%;height:300px;object-fit:cover;border-radius:var(--radius-md);margin-bottom:2rem;"
+        />
+        <p>
+          We have specialized in the preparation of credit policy manuals, sales agreements, reviews of credit risk appraisals, credit bureaus, management of exposures, and credit reporting management frameworks.
+        </p>
+        <p>
+          We work hard to ensure that our client’s credit or loan stock portfolio is not deteriorating, and write-offs are the least our eyes can see.
+        </p>
+
+        <h2>Core Focus Areas</h2>
+        <div class="grid-2" style="margin-top:1.25rem;">
+          {[
+            'Preparation of credit policy manuals',
+            'Sales agreements & documentation',
+            'Reviews of credit risk appraisals',
+            'Credit bureau integration & advisory',
+            'Management of credit exposures',
+            'Credit reporting management frameworks',
+          ].map((item) => (
+            <div style="display:flex;align-items:center;gap:0.65rem;padding:0.9rem 1.1rem;background:var(--rcl-ice-soft);border-radius:var(--radius-sm);border-left:3px solid var(--rcl-blue-bright);">
+              <Icon name="check-circle" size={18} class="chk" />
+              <span style="font-weight:600;color:var(--rcl-navy);">{item}</span>
+            </div>
+          ))}
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <CtaBand
+    eyebrow="Protect Cash Flow"
+    title="Strengthen Your Credit Portfolio Today"
+    description="Let our credit management specialists help reduce defaults before they become write-offs."
+    primaryLabel="Refer a Debt Default"
+    secondaryLabel="Contact Us"
+  />
+</BaseLayout>
+<style>
+  :global(.chk) { color: var(--rcl-blue-bright); flex-shrink: 0; }
+</style>

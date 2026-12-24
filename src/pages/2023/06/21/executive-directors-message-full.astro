@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import PageHero from '../../../../components/PageHero.astro';
+import CtaBand from '../../../../components/CtaBand.astro';
+---
+<BaseLayout
+  title="Executive Director's Message (Full) — Rosik Consults Limited"
+  description="Full message from Rosabella Offei, Executive Director of Rosik Consults Limited."
+  ogImage="/images/director-rosabella.jpg"
+>
+  <PageHero
+    eyebrow="Leadership • June 21, 2023"
+    title="EXECUTIVE DIRECTOR’S MESSAGE (Full)"
+    subtitle="From Rosabella Offei, Executive Director of Rosik Consults Limited."
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Insights', href: '/blog/' }, { label: "Executive Director's Message" }]}
+  />
+
+  <section class="section section--soft">
+    <div class="container" style="max-width:880px;">
+      <article class="prose-card prose reveal">
+        <p>
+          As you navigate our website, I hope you learn more about the qualities that make our company an outstanding provider of essential services and a wonderful place for businesses.
+        </p>
+
+        <h2>We provide service with a human touch.</h2>
+        <p>
+          We have earned the trust and respect of our customers and the public for one simple reason—we have great people. They are experts in their fields. They bring a strong service ethos to everything they do. They take pride and ownership in the jobs they do. We bring passion, pride and experience together.
+        </p>
+
+        <h2>We make a positive difference in people’s and business’s lives.</h2>
+        <p>
+          At Rosik Consults Limited, we have earned a reputation for helping our clients (both individuals and companies) to retrieve their hard-earned debts from defaulters to correct their liquidity problems.
+        </p>
+        <p>
+          We transform businesses through the following services: <strong>Corporate Training, Credit Management, Accounting, Auditing, Financial Advice, Legal Services, HR and Management Consulting and debt recovery</strong>.
+        </p>
+        <p>
+          <strong>Rosik Consults Limited</strong> has earned a reputation for delivering on services that truly make a difference.
+        </p>
+
+        <h2>We have a client first philosophy.</h2>
+        <p>
+          We have only one objective: to ensure our clients mission and objectives are achieved with the highest level of capability and assurance, and at the lowest possible cost. Our methodology ensures that vital services are stood up on time and on schedule. Rosik’s clients come to us with confidence that we have the expertise to take service delivery to the next level of performance.
+        </p>
+
+        <h2>We live out our values.</h2>
+        <p>
+          Rosik’s corporate culture is defined by a simple set of corporate values that define how we operate every single day – Trust, Care, Innovation, Social Entrepreneurship, and Professionalism, Local Emphasis, Improved Performance, Transformation and Pride. They reflect how we interact with our clients, our colleagues, and our communities. We hold each other accountable for creating a company we can all be proud to work at.
+        </p>
+
+        <p>
+          I hope this provides you with a few reasons to get to know Rosik better. Whether you are a potential customer, a small business partner, or a future employee, we look forward to finding out how we can work together to bring service to life.
+        </p>
+        <p>
+          This could have never been achieved without the countless support we have received from you our cherished customers and stakeholders.
+        </p>
+        <p>
+          We would like to express our sincere appreciation to all of you and our only wish is to be able to meet your expectation.
+        </p>
+
+        <div style="display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;margin-top:2.25rem;padding-top:1.75rem;border-top:1px solid var(--border-subtle);">
+          <img
+            src="/images/director-rosabella.jpg"
+            alt="Rosabella Offei, Executive Director"
+            style="width:110px;height:110px;border-radius:50%;object-fit:cover;object-position:center top;border:4px solid var(--rcl-ice-soft);box-shadow:var(--shadow-sm);"
+          />
+          <div>
+            <div style="font-family:var(--font-display);font-weight:800;font-size:1.18rem;font-style:italic;color:var(--rcl-navy);">ROSABELLA OFFEI</div>
+            <div style="color:var(--rcl-blue-bright);font-weight:600;">Executive Director</div>
+            <div style="font-size:0.86rem;color:var(--text-muted);">Rosik Consults Limited</div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

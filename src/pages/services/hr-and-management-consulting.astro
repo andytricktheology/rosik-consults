@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+
+const pillars = [
+  {
+    num: '01',
+    title: 'Human Capital Architecture',
+    items: [
+      'Training and capacity building',
+      'HR outsourcing',
+      'Payroll services',
+      'Recruitment and placement',
+      'Human resource audit',
+      'Preparation of HR policies',
+    ],
+  },
+  {
+    num: '02',
+    title: 'Business Development',
+    items: [
+      'Response to a specific request for proposal (RFP)',
+      'Pricing',
+      'Proposal writing, design, and development',
+    ],
+  },
+  {
+    num: '03',
+    title: 'Management Consulting',
+    items: [
+      'Secretariat service',
+      'Monitoring and evaluation',
+      'Data Collection',
+    ],
+  },
+];
+---
+<BaseLayout title="HR and Management Consulting — Rosik Consults Limited">
+  <PageHero
+    eyebrow="Services"
+    title="HR and Management Consulting"
+    subtitle="We offer excellent solutions to HR needs across Human Capital Architecture, Business Development, and Management Consulting."
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Services', href: '/services/' }, { label: 'HR & Management Consulting' }]}
+  />
+
+  <section class="section section--soft">
+    <div class="container">
+      <div class="reveal" style="margin-bottom:2.5rem;">
+        <img
+          src="/images/service-hr.jpg"
+          alt="HR and Management Consulting"
+          style="width:100%;max-height:360px;object-fit:cover;border-radius:var(--radius-lg);box-shadow:var(--shadow-md);"
+        />
+      </div>
+
+      <div class="grid-3">
+        {pillars.map((pillar, idx) => (
+          <article class={`card reveal reveal-delay-${idx + 1}`} style="padding:2rem;border-top:4px solid var(--rcl-blue-bright);">
+            <span class="tag tag--red" style="margin-bottom:0.85rem;">Pillar {pillar.num}</span>
+            <h2 style="font-size:1.35rem;color:var(--rcl-navy);margin-bottom:1.15rem;">{pillar.title}</h2>
+            <ol style="margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:0.7rem;">
+              {pillar.items.map((item) => (
+                <li style="display:flex;align-items:flex-start;gap:0.55rem;font-size:0.95rem;color:var(--text-body);">
+                  <Icon name="check-circle" size={17} class="chk" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ol>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    eyebrow="Partner With RCL"
+    title="Transform Your People & Operations"
+    description="Connect with our HR and Management Consulting specialists for tailored organizational support."
+    primaryLabel="Contact Our Team"
+    primaryHref="/contact/"
+  />
+</BaseLayout>
+<style>
+  :global(.chk) { color: var(--rcl-blue-bright); flex-shrink: 0; margin-top: 3px; }
+</style>

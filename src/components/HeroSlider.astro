@@ -1,0 +1,454 @@
+---
+import { HERO_SLIDES } from '../data/site';
+import Icon from './Icon.astro';
+---
+<section class="hero-slider" id="hero-slider" aria-roledescription="carousel" aria-label="Featured highlights">
+  <div class="hero-slides">
+    {HERO_SLIDES.map((slide, idx) => (
+      <article
+        class={`hero-slide ${idx === 0 ? 'is-active' : ''}`}
+        data-slide={idx}
+        aria-hidden={idx === 0 ? 'false' : 'true'}
+      >
+        <div class="hero-slide__media">
+          <img
+            src={slide.image}
+            alt={slide.alt}
+            loading={idx === 0 ? 'eager' : 'lazy'}
+            decoding={idx === 0 ? 'sync' : 'async'}
+          />
+        </div>
+        <div class="hero-slide__overlay" aria-hidden="true"></div>
+        <div class="hero-slide__glow" aria-hidden="true"></div>
+
+        <div class="container hero-slide__content">
+          <div class="hero-slide__inner">
+            <span class="hero-eyebrow">{slide.eyebrow}</span>
+            <h1 class="hero-title">{slide.title}</h1>
+            <p class="hero-subtitle">{slide.subtitle}</p>
+            <div class="hero-actions">
+              <a class="btn btn--primary" href={slide.ctaHref}>
+                <span>{slide.ctaLabel}</span>
+                <Icon name="arrow-right" size={18} />
+              </a>
+              <a class="btn btn--outline-light" href={slide.secondaryHref}>
+                <span>{slide.secondaryLabel}</span>
+              </a>
+            </div>
+            <div class="hero-trust">
+              <span class="hero-trust__item">
+                <Icon name="check-circle" size={16} /> No Recovery, No Commission
+              </span>
+              <span class="hero-trust__item">
+                <Icon name="shield" size={16} /> Borrowers &amp; Lenders Act (Act 1052)
+              </span>
+              <span class="hero-trust__item">
+                <Icon name="globe" size={16} /> All 16 Regions of Ghana
+              </span>
+            </div>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <!-- Slider Arrows -->
+  <button type="button" class="hero-arrow hero-arrow--prev" id="hero-prev" aria-label="Previous slide">
+    <Icon name="chevron-left" size={24} />
+  </button>
+  <button type="button" class="hero-arrow hero-arrow--next" id="hero-next" aria-label="Next slide">
+    <Icon name="chevron-right" size={24} />
+  </button>
+
+  <!-- Bottom Controls -->
+  <div class="container hero-controls">
+    <div class="hero-dots" role="tablist" aria-label="Slide pagination">
+      {HERO_SLIDES.map((slide, idx) => (
+        <button
+          type="button"
+          class={`hero-dot ${idx === 0 ? 'is-active' : ''}`}
+          data-dot={idx}
+          role="tab"
+          aria-selected={idx === 0 ? 'true' : 'false'}
+          aria-label={`Slide ${idx + 1}: ${slide.title}`}
+        >
+          <span class="hero-dot__fill"></span>
+        </button>
+      ))}
+    </div>
+    <div class="hero-counter" aria-live="polite">
+      <strong id="hero-index">01</strong>
+      <span>/</span>
+      <span>{String(HERO_SLIDES.length).padStart(2, '0')}</span>
+    </div>
+  </div>
+
+  <!-- Animated Progress Bar -->
+  <div class="hero-progress" aria-hidden="true">
+    <div class="hero-progress__bar" id="hero-progress-bar"></div>
+  </div>
+</section>
+
+<style>
+  .hero-slider {
+    position: relative;
+    min-height: clamp(540px, 78vh, 720px);
+    background: var(--rcl-navy-dark);
+    overflow: hidden;
+    display: flex;
+    align-items: stretch;
+  }
+  .hero-slides {
+    position: relative;
+    width: 100%;
+    min-height: inherit;
+  }
+  .hero-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.85s var(--ease-out), visibility 0.85s ease;
+    display: flex;
+    align-items: center;
+  }
+  .hero-slide.is-active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 2;
+  }
+
+  .hero-slide__media {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .hero-slide__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    transform: scale(1.06);
+    transition: transform 6.8s ease-out;
+  }
+  .hero-slide.is-active .hero-slide__media img {
+    transform: scale(1);
+  }
+
+  .hero-slide__overlay {
+    position: absolute;
+    inset: 0;
+    background: var(--grad-hero-overlay);
+    z-index: 1;
+  }
+  .hero-slide__glow {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 84% 26%, rgba(56, 139, 255, 0.34), transparent 44%),
+      radial-gradient(circle at 12% 88%, rgba(255, 0, 0, 0.24), transparent 38%);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .hero-slide__content {
+    position: relative;
+    z-index: 3;
+    padding-top: 4rem;
+    padding-bottom: 6.25rem;
+  }
+  .hero-slide__inner {
+    max-width: 720px;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.42rem 1rem;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(168, 220, 255, 0.38);
+    backdrop-filter: blur(8px);
+    color: var(--rcl-ice);
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.6s var(--ease-out) 0.12s, transform 0.6s var(--ease-out) 0.12s;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--rcl-red);
+    box-shadow: 0 0 0 4px rgba(255, 0, 0, 0.28);
+  }
+  .hero-title {
+    font-size: clamp(2.15rem, 5.1vw, 4.1rem);
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.09;
+    letter-spacing: -0.025em;
+    margin-bottom: 1.15rem;
+    text-shadow: 0 8px 30px rgba(0, 0, 0, 0.28);
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.7s var(--ease-out) 0.22s, transform 0.7s var(--ease-out) 0.22s;
+  }
+  .hero-subtitle {
+    font-size: clamp(1rem, 1.55vw, 1.2rem);
+    color: rgba(241, 245, 249, 0.9);
+    line-height: 1.65;
+    max-width: 600px;
+    margin-bottom: 2rem;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s var(--ease-out) 0.34s, transform 0.7s var(--ease-out) 0.34s;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin-bottom: 2.25rem;
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.65s var(--ease-out) 0.44s, transform 0.65s var(--ease-out) 0.44s;
+  }
+  .hero-trust {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem 1.4rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: rgba(226, 232, 240, 0.92);
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.65s var(--ease-out) 0.54s, transform 0.65s var(--ease-out) 0.54s;
+  }
+  .hero-trust__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .hero-trust__item :global(svg) { color: var(--rcl-ice); }
+
+  .hero-slide.is-active .hero-eyebrow,
+  .hero-slide.is-active .hero-title,
+  .hero-slide.is-active .hero-subtitle,
+  .hero-slide.is-active .hero-actions,
+  .hero-slide.is-active .hero-trust {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Navigation Arrows */
+  .hero-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(7, 18, 56, 0.42);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+  }
+  @media (min-width: 900px) { .hero-arrow { display: inline-flex; } }
+  .hero-arrow:hover {
+    background: var(--rcl-red);
+    border-color: var(--rcl-red);
+    transform: translateY(-50%) scale(1.06);
+  }
+  .hero-arrow--prev { left: 1.5rem; }
+  .hero-arrow--next { right: 1.5rem; }
+
+  /* Controls Bar */
+  .hero-controls {
+    position: absolute;
+    bottom: 2rem;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .hero-dots {
+    display: flex;
+    align-items: center;
+    gap: 0.48rem;
+  }
+  .hero-dot {
+    width: 28px;
+    height: 6px;
+    padding: 0;
+    border: 0;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    overflow: hidden;
+    transition: width 0.3s var(--ease-out), background 0.2s ease;
+  }
+  .hero-dot.is-active {
+    width: 52px;
+    background: rgba(255, 255, 255, 0.38);
+  }
+  .hero-dot__fill {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--rcl-sky), var(--rcl-red));
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  .hero-dot.is-active .hero-dot__fill {
+    transform: scaleX(1);
+    transition: transform 0.3s ease;
+  }
+  .hero-counter {
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.72);
+    display: flex;
+    align-items: baseline;
+    gap: 0.28rem;
+  }
+  .hero-counter strong {
+    font-size: 1.35rem;
+    color: #fff;
+  }
+
+  /* Bottom Progress Line */
+  .hero-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.16);
+    z-index: 10;
+  }
+  .hero-progress__bar {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, var(--rcl-sky) 0%, #fff 50%, var(--rcl-red) 100%);
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+  .hero-progress__bar.is-running {
+    animation: heroProgress 6.5s linear forwards;
+  }
+  @keyframes heroProgress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+</style>
+
+<script>
+  const slider = document.getElementById('hero-slider');
+  if (slider) {
+    const slides = Array.from(slider.querySelectorAll<HTMLElement>('.hero-slide'));
+    const dots = Array.from(slider.querySelectorAll<HTMLElement>('.hero-dot'));
+    const indexEl = document.getElementById('hero-index');
+    const progressBar = document.getElementById('hero-progress-bar');
+    const prevBtn = document.getElementById('hero-prev');
+    const nextBtn = document.getElementById('hero-next');
+    const INTERVAL = 6500;
+    let current = 0;
+    let timer: ReturnType<typeof setInterval> | undefined;
+    let isPaused = false;
+
+    const restartProgress = () => {
+      if (!progressBar) return;
+      progressBar.classList.remove('is-running');
+      void progressBar.offsetWidth;
+      if (!isPaused) progressBar.classList.add('is-running');
+    };
+
+    const goTo = (nextIdx: number) => {
+      const target = (nextIdx + slides.length) % slides.length;
+      if (target === current) return;
+
+      slides[current].classList.remove('is-active');
+      slides[current].setAttribute('aria-hidden', 'true');
+      dots[current]?.classList.remove('is-active');
+      dots[current]?.setAttribute('aria-selected', 'false');
+
+      current = target;
+
+      slides[current].classList.add('is-active');
+      slides[current].setAttribute('aria-hidden', 'false');
+      dots[current]?.classList.add('is-active');
+      dots[current]?.setAttribute('aria-selected', 'true');
+
+      if (indexEl) indexEl.textContent = String(current + 1).padStart(2, '0');
+      restartProgress();
+    };
+
+    const startAuto = () => {
+      stopAuto();
+      timer = setInterval(() => {
+        if (!isPaused) goTo(current + 1);
+      }, INTERVAL);
+      restartProgress();
+    };
+    const stopAuto = () => {
+      if (timer) clearInterval(timer);
+    };
+
+    prevBtn?.addEventListener('click', () => { goTo(current - 1); startAuto(); });
+    nextBtn?.addEventListener('click', () => { goTo(current + 1); startAuto(); });
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        goTo(parseInt(dot.dataset.dot || '0', 10));
+        startAuto();
+      });
+    });
+
+    // Pause on hover
+    slider.addEventListener('mouseenter', () => {
+      isPaused = true;
+      progressBar?.classList.remove('is-running');
+    });
+    slider.addEventListener('mouseleave', () => {
+      isPaused = false;
+      startAuto();
+    });
+
+    // Keyboard navigation
+    slider.setAttribute('tabindex', '0');
+    slider.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { goTo(current + 1); startAuto(); }
+      if (e.key === 'ArrowLeft') { goTo(current - 1); startAuto(); }
+    });
+
+    // Touch swipe support
+    let touchStartX = 0;
+    slider.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    slider.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(dx) > 50) {
+        goTo(dx < 0 ? current + 1 : current - 1);
+        startAuto();
+      }
+    }, { passive: true });
+
+    startAuto();
+  }
+</script>

@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import PageHero from '../../../../components/PageHero.astro';
+import CtaBand from '../../../../components/CtaBand.astro';
+import Icon from '../../../../components/Icon.astro';
+---
+<BaseLayout
+  title="Enforcing court judgments in Debt Collection in Ghana — Rosik Consults Limited"
+  description="Download the legal guide on ways of enforcing court judgments during debt collection in Ghana."
+  ogImage="/images/post-law-scale.jpg"
+>
+  <PageHero
+    eyebrow="Debt Recovery • April 6, 2025"
+    title="Enforcing court judgments in Debt Collection in Ghana"
+    subtitle="Official legal resource PDF available for inline viewing and download."
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Insights', href: '/blog/' }, { label: 'Court Judgment Enforcement' }]}
+  />
+
+  <section class="section section--soft">
+    <div class="container" style="max-width:960px;">
+      <article class="prose-card reveal">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.75rem;padding-bottom:1.25rem;border-bottom:1px solid var(--border-subtle);">
+          <div>
+            <h2 style="margin:0 0 0.25rem;color:var(--rcl-navy);">Ways of Enforcing Court Judgement</h2>
+            <span style="font-size:0.88rem;color:var(--text-muted);">PDF Document • 132.8 KB</span>
+          </div>
+          <a class="btn btn--primary" href="/docs/ways-of-enforcing-court-judgement.pdf" download>
+            <Icon name="download" size={18} /> Download PDF
+          </a>
+        </div>
+
+        <object
+          data="/docs/ways-of-enforcing-court-judgement.pdf"
+          type="application/pdf"
+          width="100%"
+          height="680"
+          aria-label="Embed of ways of enforcing court judgement."
+          style="border:1px solid var(--border-strong);border-radius:var(--radius-md);background:#fff;"
+        >
+          <div style="padding:2rem;text-align:center;">
+            <p>Your browser cannot display embedded PDFs inline.</p>
+            <a class="btn btn--blue" href="/docs/ways-of-enforcing-court-judgement.pdf" download>
+              <Icon name="download" size={17} /> Download “ways of enforcing court judgement”
+            </a>
+          </div>
+        </object>
+      </article>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

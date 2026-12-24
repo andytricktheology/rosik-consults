@@ -1,0 +1,7 @@
+# Legacy WordPress route redirects for Cloudflare Pages
+/home/  /  301
+/home   /  301
+/hr-and-management-consulting/  /services/hr-and-management-consulting/  301
+/hr-and-management-consulting   /services/hr-and-management-consulting/  301
+/services/corporate-training/   /services/corporate-training-2/  301
+/services/corporate-training    /services/corporate-training-2/  301

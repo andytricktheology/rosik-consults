@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+---
+<BaseLayout title="Our Mission — Rosik Consults Limited">
+  <PageHero
+    eyebrow="About Us"
+    title="Our Mission"
+    subtitle="Unmatched quality service and a pragmatic approach to every recovery case."
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'About Us', href: '/about-us/' }, { label: 'Our Mission' }]}
+  />
+
+  <section class="section section--soft">
+    <div class="container" style="max-width:860px;">
+      <div class="prose-card reveal" style="text-align:center;padding:3.5rem 2.25rem;border-top:5px solid var(--rcl-red);">
+        <span class="eyebrow">Our Commitment</span>
+        <p style="font-family:var(--font-display);font-size:clamp(1.4rem,2.8vw,2.05rem);font-weight:700;color:var(--rcl-navy);line-height:1.4;margin:1rem 0 2rem;">
+          “We are determined to offer our clients a consistent cutting-edge in recovering their hard-earned money from their debtors through unmatched quality service and a pragmatic approach.”
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.85rem;justify-content:center;">
+          <a class="btn btn--primary" href="/refer-a-debt/">Refer a Debt Default</a>
+          <a class="btn btn--outline" href="/services/debt-recovery/">Explore Debt Recovery</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

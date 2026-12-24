@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { SITE } from '../data/site';
+---
+<BaseLayout title="Terms and Conditions — Rosik Consults Limited">
+  <PageHero
+    eyebrow="Legal"
+    title="Terms and Conditions"
+    subtitle="Standard service guidelines for Rosik Consults Limited website visitors and clients."
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Terms and Conditions' }]}
+  />
+  <section class="section section--soft">
+    <div class="container" style="max-width:860px;">
+      <article class="prose-card prose">
+        <p style="background:var(--rcl-red-soft);color:var(--rcl-red-deep);padding:0.9rem 1.2rem;border-radius:var(--radius-sm);font-size:0.9rem;">
+          <strong>Note:</strong> The previous WordPress site linked Terms and Conditions to <code>#</code>. Please review and replace this starter text with your official client terms before publishing.
+        </p>
+        <h2>Debt Referral Submissions</h2>
+        <p>Submitting a case via our Refer a Debt form initiates a review by Rosik Consults Limited. Formal recovery mandates are governed by a signed service agreement between the client and Rosik Consults Limited.</p>
+        <h2>Direct Client Payment Policy</h2>
+        <p>For complete transparency, debtors pay recovered sums directly into clients’ designated accounts, never into Rosik Consults Limited’s accounts.</p>
+        <h2>Contact</h2>
+        <p>Questions about these terms may be sent to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

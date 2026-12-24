@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import PageHero from '../../../../components/PageHero.astro';
+import CtaBand from '../../../../components/CtaBand.astro';
+---
+<BaseLayout
+  title="KEY FIGURES – SUCCESS STORY (IN GHS) — Rosik Consults Limited"
+  description="2022 recovery figures: GH¢210,600,000 retrieved out of GH¢214,000,000 outsourced loans and credits — 98.4% success rate."
+  ogImage="/images/hero-7-performance.jpg"
+>
+  <PageHero
+    eyebrow="Debt Recovery • June 21, 2023"
+    title="KEY FIGURES – SUCCESS STORY (IN GHS)"
+    subtitle="Proven performance driven by both administrative and legal recovery procedures."
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Insights', href: '/blog/' }, { label: 'Key Figures' }]}
+  />
+
+  <section class="section section--soft">
+    <div class="container" style="max-width:860px;">
+      <article class="prose-card prose reveal">
+        <img
+          src="/images/hero-7-performance.jpg"
+          alt="Rosik Consults Limited key recovery performance figures"
+          style="width:100%;max-height:320px;object-fit:cover;border-radius:var(--radius-md);margin-bottom:2rem;"
+        />
+
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Activity</th>
+                <th>Amount / Figure (GHS)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Year</td>
+                <td><strong>2022</strong></td>
+              </tr>
+              <tr>
+                <td>Total outsourced loans/credits</td>
+                <td>214,000,000</td>
+              </tr>
+              <tr>
+                <td>Amount Retrieved</td>
+                <td><strong>210,600,000</strong></td>
+              </tr>
+              <tr>
+                <td>Administrative Recovery</td>
+                <td>96,141,000</td>
+              </tr>
+              <tr>
+                <td>Legal Recovery</td>
+                <td>78,000,000</td>
+              </tr>
+              <tr class="is-highlight">
+                <td>Success Story (Rate)</td>
+                <td>98.4%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p style="background:var(--rcl-ice-soft);padding:1rem 1.25rem;border-radius:var(--radius-sm);border-left:4px solid var(--rcl-red);margin-top:1.5rem;">
+          <strong>NOTE:</strong> We rely on both administrative and legal procedures for recovery.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

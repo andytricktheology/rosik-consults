@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { SITE } from '../data/site';
+---
+<BaseLayout title="Privacy Policy — Rosik Consults Limited">
+  <PageHero
+    eyebrow="Legal"
+    title="Privacy Policy"
+    subtitle="How Rosik Consults Limited handles referral submissions and client information."
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Privacy Policy' }]}
+  />
+  <section class="section section--soft">
+    <div class="container" style="max-width:860px;">
+      <article class="prose-card prose">
+        <p style="background:var(--rcl-red-soft);color:var(--rcl-red-deep);padding:0.9rem 1.2rem;border-radius:var(--radius-sm);font-size:0.9rem;">
+          <strong>Note:</strong> The previous WordPress site linked Privacy Policy to <code>#</code>. Please review and customize this starter text with your legal team before publishing.
+        </p>
+        <h2>Information We Collect</h2>
+        <p>When you submit a debt referral via our website, we collect the contact details and case documentation you provide solely to assess and pursue recovery on your behalf.</p>
+        <h2>How We Use Your Information</h2>
+        <p>Submitted information is transmitted securely to <strong>{SITE.email}</strong> and used exclusively by authorized Rosik Consults Limited case managers, investigators, and legal counsel in compliance with applicable Ghanaian laws including the Borrowers and Lenders Act, 2020 (Act 1052).</p>
+        <h2>Contact</h2>
+        <p>For privacy inquiries, email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or visit us at {SITE.address}.</p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

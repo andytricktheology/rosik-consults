@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+---
+<BaseLayout title="Our Vision — Rosik Consults Limited">
+  <PageHero
+    eyebrow="About Us"
+    title="Our Vision"
+    subtitle="Building Ghana and Africa's benchmark debt recovery firm by 2030."
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'About Us', href: '/about-us/' }, { label: 'Our Vision' }]}
+  />
+
+  <section class="section section--soft">
+    <div class="container" style="max-width:860px;">
+      <div class="prose-card reveal" style="text-align:center;padding:3.5rem 2.25rem;border-top:5px solid var(--rcl-blue-bright);">
+        <span class="eyebrow">Vision 2030</span>
+        <p style="font-family:var(--font-display);font-size:clamp(1.4rem,2.8vw,2.05rem);font-weight:700;color:var(--rcl-navy);line-height:1.4;margin:1rem 0 2rem;">
+          “We aspire to be the best recovery company in Ghana and Africa in line with the best standards and at the same time create an attractive employee package by 2030.”
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.85rem;justify-content:center;">
+          <a class="btn btn--blue" href="/about-us/our-mission/">Read Our Mission</a>
+          <a class="btn btn--outline" href="/about-us/who-we-are/">Who We Are</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

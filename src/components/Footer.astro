@@ -1,0 +1,95 @@
+---
+import { SITE } from '../data/site';
+import Icon from './Icon.astro';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container footer-main">
+    <div class="footer-col">
+      <a class="brand" href="/" style="margin-bottom:1.1rem;display:inline-flex;">
+        <img class="brand__logo" src={SITE.logo} alt="Rosik Consults Limited Logo" width="56" height="56" />
+        <span class="brand__text">
+          <span class="brand__name">ROSIK CONSULTS</span>
+          <span class="brand__tag">Limited • Ghana</span>
+        </span>
+      </a>
+      <p style="font-size:0.93rem;color:rgba(226,232,240,0.82);max-width:320px;margin-bottom:1.25rem;">
+        Adjudged Best Debt Recovery Company 2025. Operating across all 16 regions of Ghana on a
+        <strong style="color:#fff;">“No Recovery, No Commission”</strong> basis.
+      </p>
+      <div style="display:flex;gap:0.55rem;" aria-label="Social media">
+        {SITE.socials.map((s) => (
+          <a class="social-icon" href={s.href} aria-label={s.name} title={s.name}>
+            <Icon name={s.icon} size={15} />
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul class="footer-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/about-us/who-we-are/">Who We Are</a></li>
+        <li><a href="/about-us/our-vision/">Our Vision</a></li>
+        <li><a href="/about-us/our-mission/">Our Mission</a></li>
+        <li><a href="/2023/06/21/executive-directors-message-full/">Executive Director's Message</a></li>
+        <li><a href="/blog/">Insights &amp; News</a></li>
+        <li><a href="/videos/">Videos</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul class="footer-links">
+        <li><a href="/services/debt-recovery/">Debt Recovery</a></li>
+        <li><a href="/services/credit-management/">Credit Management</a></li>
+        <li><a href="/services/corporate-training-2/">Corporate Training</a></li>
+        <li><a href="/services/financial-advice/">Financial Advice</a></li>
+        <li><a href="/services/hr-and-management-consulting/">HR &amp; Management Consulting</a></li>
+        <li><a href="/strategic-business-unit/">Strategic Business Unit</a></li>
+        <li><a href="/refer-a-debt/">Refer a Debt Default</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact Us</h4>
+      <div style="display:flex;flex-direction:column;gap:0.85rem;font-size:0.92rem;">
+        <div style="display:flex;gap:0.65rem;align-items:flex-start;">
+          <Icon name="map-pin" size={18} class="footer-ic" />
+          <span>{SITE.address}</span>
+        </div>
+        <div style="display:flex;gap:0.65rem;align-items:flex-start;">
+          <Icon name="phone" size={18} class="footer-ic" />
+          <div style="display:flex;flex-direction:column;gap:0.2rem;">
+            {SITE.phones.map((p) => (
+              <a href={p.href} style="color:#fff;">{p.label}</a>
+            ))}
+          </div>
+        </div>
+        <div style="display:flex;gap:0.65rem;align-items:center;">
+          <Icon name="mail" size={18} class="footer-ic" />
+          <a href={`mailto:${SITE.email}`} style="color:#a8dcff;">{SITE.email}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <div>© Copyright {year} {SITE.name}. All rights reserved.</div>
+    <div class="footer-legal">
+      <a href="/privacy-policy/">Privacy Policy</a>
+      <span aria-hidden="true">•</span>
+      <a href="/terms-and-conditions/">Terms and Conditions</a>
+    </div>
+  </div>
+  <div class="footer-accent-bar" aria-hidden="true"></div>
+</footer>
+
+<style>
+  .footer-col :global(.footer-ic) {
+    color: var(--rcl-ice);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+</style>

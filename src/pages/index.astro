@@ -1,0 +1,601 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroSlider from '../components/HeroSlider.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { KEY_STATS, SERVICES, RECOVERY_TIERS, BLOG_POSTS, CORE_VALUES } from '../data/site';
+---
+<BaseLayout>
+  <!-- 1. Impactful 7-Slide Hero Carousel -->
+  <HeroSlider />
+
+  <!-- 2. Overlapping Key Figures Trust Strip -->
+  <section class="stats-strip" aria-label="Key recovery figures">
+    <div class="container">
+      <div class="stats-grid reveal">
+        {KEY_STATS.map((stat) => (
+          <div class="stat-card">
+            <div class="stat-card__value">
+              <span data-countup={stat.value} data-decimals={stat.value % 1 !== 0 ? '1' : '0'}>
+                {stat.value}
+              </span>
+              <span class="stat-card__suffix">{stat.suffix}</span>
+            </div>
+            <div class="stat-card__label">{stat.label}</div>
+            <div class="stat-card__detail">{stat.detail}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Our Services Grid -->
+  <section class="section section--soft" id="services">
+    <div class="container">
+      <div class="section-head section-head--center reveal">
+        <span class="eyebrow">What We Do</span>
+        <h2 class="section-title">Comprehensive <span class="text-gradient">Recovery &amp; Consulting</span> Services</h2>
+        <p class="section-subtitle">
+          A Customer First, one-stop-shop platform helping individuals and organizations across Ghana retrieve outstanding debts, strengthen credit portfolios, and scale sustainably.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        {SERVICES.map((service, idx) => (
+          <article class={`service-card card reveal reveal-delay-${(idx % 3) + 1}`}>
+            <div class="service-card__media">
+              <img src={service.image} alt={service.title} loading="lazy" />
+              <span class="service-card__badge">{service.badge}</span>
+            </div>
+            <div class="service-card__body">
+              <div class="service-card__icon">
+                <Icon name={service.icon} size={22} />
+              </div>
+              <h3>{service.title}</h3>
+              <p>{service.excerpt}</p>
+              <div class="service-card__foot">
+                <span class="service-card__meta">{service.highlight}</span>
+                <a class="service-card__link" href={service.href}>
+                  Learn more <Icon name="arrow-right" size={16} />
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 4-Tier Debt Recovery Approach -->
+  <section class="section section--navy" id="process">
+    <div class="container">
+      <div class="section-head section-head--center reveal">
+        <span class="eyebrow eyebrow--light">Proven Methodology</span>
+        <h2 class="section-title">Our 4-Tier <span class="text-gradient-light">Debt Recovery</span> Approach</h2>
+        <p class="section-subtitle">
+          We prefinance the collection on a strict “no win, no commission” basis. All repayments go directly into our clients’ accounts — never ours — for complete transparency.
+        </p>
+      </div>
+
+      <div class="tiers-grid">
+        {RECOVERY_TIERS.map((tier, idx) => (
+          <div class={`tier-card reveal reveal-delay-${idx + 1}`}>
+            <span class="tier-card__step">{tier.step}</span>
+            <h3>{tier.title}</h3>
+            <p>{tier.description}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="tiers-note reveal">
+        <Icon name="lock" size={18} />
+        <span>
+          Compliant with the <strong>Borrowers and Lenders Act, 2020 (Act 1052)</strong> • ~70% resolved administratively • Court action is always the last option.
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Executive Director Spotlight -->
+  <section class="section section--white">
+    <div class="container director-grid">
+      <div class="director-media reveal">
+        <div class="director-media__frame">
+          <img
+            src="/images/director-rosabella.jpg"
+            alt="Rosabella Offei, Executive Director of Rosik Consults Limited"
+            loading="lazy"
+          />
+          <div class="director-media__badge">
+            <strong>ROSABELLA OFFEI</strong>
+            <span>Executive Director</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="director-copy reveal reveal-delay-1">
+        <span class="eyebrow">Leadership Message</span>
+        <h2 class="section-title">Service With a <span class="text-gradient">Human Touch</span></h2>
+        <blockquote class="director-quote">
+          “As you navigate our website, we hope you learn more about the qualities that make our company an outstanding provider of essential services and a wonderful place for businesses.”
+        </blockquote>
+        <p>
+          Rosik Consults Limited commenced operations after obtaining its business registration from the Registrar General’s Department in 2021. We have earned a reputation for delivering on services that truly make a difference — helping both individuals and companies retrieve their hard-earned debts from defaulters to restore liquidity and working capital.
+        </p>
+        <div class="values-wrap" aria-label="Core corporate values">
+          {CORE_VALUES.map((v) => (
+            <span class="value-pill">{v}</span>
+          ))}
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.85rem;margin-top:1.75rem;">
+          <a class="btn btn--blue" href="/2023/06/21/executive-directors-message-full/">
+            Read Full Message <Icon name="arrow-right" size={16} />
+          </a>
+          <a class="btn btn--outline" href="/about-us/who-we-are/">About Rosik Consults</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Awards & Recognition Showcase -->
+  <section class="section section--soft">
+    <div class="container">
+      <div class="awards-layout">
+        <div class="awards-copy reveal">
+          <span class="eyebrow">Award-Winning Agency</span>
+          <h2 class="section-title">Recognized as <span class="text-gradient">Ghana’s Best</span> Debt Recovery Company</h2>
+          <p>
+            Recognized by the <strong>Chartered Institute of Credit Management Ghana</strong> at the <strong>6th Ghana Credit Excellence Awards</strong> as Debt Collection Agency of the Year (2025).
+          </p>
+          <p>
+            Average daily recoveries climbed from about <strong>GH¢400,000</strong> to <strong>GH¢700,000</strong>, with Rosik Consults targeting <strong>GH¢800 million</strong> in debt recoveries in 2026 as we expand our footprint across Africa.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.85rem;margin-top:1.5rem;">
+            <a class="btn btn--primary" href="/2026/01/30/the-best-debt-recovery-company-in-ghana/">
+              View Awards Gallery <Icon name="award" size={17} />
+            </a>
+            <a class="btn btn--outline" href="/2026/07/14/debt-defaults-squeeze-businesses/">
+              Read B&amp;FT Feature
+            </a>
+          </div>
+        </div>
+
+        <div class="awards-gallery reveal reveal-delay-1">
+          <figure class="award-tile award-tile--main">
+            <img src="/images/award-1.png" alt="Rosik Consults Limited — Best Debt Recovery Company in Ghana award" loading="lazy" />
+          </figure>
+          <figure class="award-tile">
+            <img src="/images/award-2.jpg" alt="6th Ghana Credit Excellence Awards certificate" loading="lazy" />
+          </figure>
+          <figure class="award-tile">
+            <img src="/images/award-3.jpg" alt="Rosik Consults Limited Debt Collection Agency of the Year recognition" loading="lazy" />
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Case Sensitive CTA Band -->
+  <CtaBand />
+
+  <!-- 8. Latest Insights & Published Posts -->
+  <section class="section section--white">
+    <div class="container">
+      <div class="insights-head reveal">
+        <div>
+          <span class="eyebrow">Insights &amp; News</span>
+          <h2 class="section-title" style="margin-bottom:0;">Featured Publications &amp; <span class="text-gradient">Success Stories</span></h2>
+        </div>
+        <a class="btn btn--outline" href="/blog/">
+          View All Posts <Icon name="arrow-right" size={16} />
+        </a>
+      </div>
+
+      <div class="grid-3">
+        {BLOG_POSTS.map((post, idx) => (
+          <article class={`post-card card reveal reveal-delay-${(idx % 3) + 1}`}>
+            <a class="post-card__media" href={post.slug}>
+              <img src={post.image} alt={post.imageAlt} loading="lazy" />
+            </a>
+            <div class="post-card__body">
+              <div class="post-card__meta">
+                <span class="tag">{post.category}</span>
+                <span class="post-card__date">
+                  <Icon name="calendar" size={14} />
+                  {post.date}
+                </span>
+              </div>
+              <h3>
+                <a href={post.slug}>{post.title}</a>
+              </h3>
+              <p>{post.excerpt}</p>
+              <a class="service-card__link" href={post.slug}>
+                Read article <Icon name="arrow-right" size={15} />
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Stats strip overlapping hero */
+  .stats-strip {
+    position: relative;
+    z-index: 15;
+    margin-top: -3.2rem;
+    padding-bottom: 1rem;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1px;
+    background: var(--border-subtle);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+  }
+  @media (min-width: 640px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
+
+  .stat-card {
+    background: #fff;
+    padding: 1.85rem 1.65rem;
+    position: relative;
+    transition: background 0.25s ease;
+  }
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--grad-card-top);
+    opacity: 0.9;
+  }
+  .stat-card:hover { background: var(--rcl-ice-soft); }
+  .stat-card__value {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.2vw, 2.7rem);
+    font-weight: 800;
+    line-height: 1.05;
+    background: var(--grad-brand);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 0.4rem;
+  }
+  .stat-card__suffix { color: var(--rcl-red); -webkit-text-fill-color: var(--rcl-red); }
+  .stat-card__label {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.96rem;
+    color: var(--rcl-navy);
+    margin-bottom: 0.2rem;
+  }
+  .stat-card__detail {
+    font-size: 0.83rem;
+    color: var(--text-muted);
+  }
+
+  /* Service Cards */
+  .service-card {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .service-card__media {
+    position: relative;
+    height: 190px;
+    overflow: hidden;
+    background: var(--rcl-navy-dark);
+  }
+  .service-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s var(--ease-out);
+  }
+  .service-card:hover .service-card__media img { transform: scale(1.07); }
+  .service-card__badge {
+    position: absolute;
+    top: 0.85rem;
+    left: 0.85rem;
+    background: rgba(7, 18, 56, 0.82);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  .service-card__body {
+    padding: 1.5rem 1.55rem 1.65rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    position: relative;
+  }
+  .service-card__icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: var(--grad-brand);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    margin-top: -2.65rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 8px 20px rgba(18, 40, 120, 0.26);
+    border: 3px solid #fff;
+  }
+  .service-card__body h3 {
+    font-size: 1.26rem;
+    margin-bottom: 0.55rem;
+    color: var(--rcl-navy);
+  }
+  .service-card__body p {
+    font-size: 0.94rem;
+    color: var(--text-body);
+    flex: 1;
+  }
+  .service-card__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-subtle);
+    margin-top: 0.4rem;
+  }
+  .service-card__meta {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  .service-card__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--rcl-red-deep);
+    transition: gap 0.2s ease, color 0.2s ease;
+  }
+  .service-card__link:hover { color: var(--rcl-navy); gap: 0.62rem; }
+
+  /* 4-Tier Recovery Section */
+  .tiers-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.4rem;
+  }
+  @media (min-width: 640px) { .tiers-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .tiers-grid { grid-template-columns: repeat(4, 1fr); } }
+
+  .tier-card {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(168, 220, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border-radius: var(--radius-md);
+    padding: 1.85rem 1.55rem;
+    position: relative;
+    transition: transform 0.3s var(--ease-out), background 0.25s ease, border-color 0.25s ease;
+  }
+  .tier-card:hover {
+    transform: translateY(-6px);
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(168, 220, 255, 0.5);
+  }
+  .tier-card__step {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--grad-red);
+    color: #fff;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1rem;
+    margin-bottom: 1.15rem;
+    box-shadow: 0 8px 20px rgba(255, 0, 0, 0.26);
+  }
+  .tier-card h3 { color: #fff; font-size: 1.24rem; margin-bottom: 0.55rem; }
+  .tier-card p { color: rgba(226, 232, 240, 0.85); font-size: 0.93rem; margin: 0; }
+
+  .tiers-note {
+    margin-top: 2.25rem;
+    padding: 1rem 1.4rem;
+    border-radius: var(--radius-pill);
+    background: rgba(56, 139, 255, 0.16);
+    border: 1px solid rgba(168, 220, 255, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #fff;
+    flex-wrap: wrap;
+  }
+  .tiers-note :global(svg) { color: var(--rcl-ice); flex-shrink: 0; }
+
+  /* Executive Director */
+  .director-grid {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 960px) {
+    .director-grid { grid-template-columns: 0.9fr 1.1fr; gap: 4rem; }
+  }
+  .director-media__frame {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    border: 5px solid #fff;
+    outline: 1px solid var(--border-strong);
+    max-width: 440px;
+    margin: 0 auto;
+  }
+  .director-media__frame img {
+    width: 100%;
+    aspect-ratio: 4 / 4.4;
+    object-fit: cover;
+    object-position: center top;
+  }
+  .director-media__badge {
+    position: absolute;
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    background: linear-gradient(135deg, rgba(7, 18, 56, 0.92), rgba(16, 92, 173, 0.92));
+    backdrop-filter: blur(10px);
+    color: #fff;
+    padding: 0.95rem 1.2rem;
+    border-radius: var(--radius-md);
+    border-left: 4px solid var(--rcl-red);
+    display: flex;
+    flex-direction: column;
+  }
+  .director-media__badge strong { font-family: var(--font-display); font-size: 1rem; letter-spacing: 0.04em; }
+  .director-media__badge span { font-size: 0.84rem; color: var(--rcl-ice); }
+  .director-quote {
+    margin: 0 0 1.25rem;
+    padding: 1.15rem 1.35rem;
+    background: var(--rcl-ice-soft);
+    border-left: 4px solid var(--rcl-blue-bright);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    font-size: 1.08rem;
+    font-style: italic;
+    color: var(--rcl-navy);
+    font-weight: 500;
+  }
+  .values-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 1.1rem;
+  }
+  .value-pill {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--rcl-navy);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-strong);
+    padding: 0.32rem 0.78rem;
+    border-radius: var(--radius-pill);
+  }
+
+  /* Awards Section */
+  .awards-layout {
+    display: grid;
+    gap: 2.75rem;
+    align-items: center;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 960px) {
+    .awards-layout { grid-template-columns: 1fr 1.1fr; gap: 3.5rem; }
+  }
+  .awards-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+  .award-tile {
+    margin: 0;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: #fff;
+    padding: 0.4rem;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border-subtle);
+    transition: transform 0.3s var(--ease-out);
+  }
+  .award-tile:hover { transform: translateY(-4px) scale(1.015); }
+  .award-tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: calc(var(--radius-md) - 4px);
+  }
+  .award-tile--main {
+    grid-row: span 2;
+  }
+
+  /* Insights Section */
+  .insights-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.25rem;
+    margin-bottom: 2.75rem;
+  }
+  .post-card {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .post-card__media {
+    display: block;
+    height: 210px;
+    overflow: hidden;
+    background: var(--rcl-navy-dark);
+  }
+  .post-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    transition: transform 0.6s var(--ease-out);
+  }
+  .post-card:hover .post-card__media img { transform: scale(1.06); }
+  .post-card__body {
+    padding: 1.4rem 1.5rem 1.6rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .post-card__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.85rem;
+    flex-wrap: wrap;
+  }
+  .post-card__date {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  .post-card__body h3 {
+    font-size: 1.15rem;
+    line-height: 1.3;
+    margin-bottom: 0.6rem;
+  }
+  .post-card__body h3 a { color: var(--rcl-navy); }
+  .post-card__body h3 a:hover { color: var(--rcl-red-deep); }
+  .post-card__body p {
+    font-size: 0.92rem;
+    color: var(--text-body);
+    flex: 1;
+  }
+</style>

@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { RECOVERY_TIERS } from '../data/site';
+---
+<BaseLayout title="Debt Recovery — Rosik Consults Limited">
+  <PageHero
+    eyebrow="Flagship Service"
+    title="Debt Recovery"
+    subtitle="No Win, No Commission — 4-tier debt collection across all 16 regions of Ghana."
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Debt Recovery' }]}
+  />
+
+  <section class="section section--soft">
+    <div class="container">
+      <div class="prose-card prose reveal" style="max-width:960px;margin:0 auto 3rem;">
+        <p>
+          The prime focus of our company is to assist individuals and companies in retrieving their hard-earned money from their debtors. We rely on a <strong>“no win, no commission”</strong> or <strong>“no recovery, no fees”</strong> basis for our debt recovery businesses and prefinance the collection.
+        </p>
+        <p>
+          Rosik Consults Ltd. has four (4) tier approaches to recovery: <strong>task force, administration, legal, and execution</strong> for debt recovery. We have experienced case managers, investigators, and lawyers who have experience in debt recovery, and our pragmatic solutions have never failed as we always preempt the actions of defaulters and courtrooms for speedy debt recovery.
+        </p>
+        <a class="btn btn--primary" href="/refer-a-debt/" style="margin-top:0.75rem;">
+          Refer a Defaulter now! <Icon name="arrow-right" size={17} />
+        </a>
+      </div>
+
+      <div class="grid-4">
+        {RECOVERY_TIERS.map((tier, idx) => (
+          <div class={`card reveal reveal-delay-${idx + 1}`} style="padding:1.75rem;border-top:4px solid var(--rcl-blue-bright);">
+            <div style="font-family:var(--font-display);font-weight:800;font-size:1.5rem;color:var(--rcl-red);margin-bottom:0.45rem;">{tier.step}</div>
+            <h3 style="color:var(--rcl-navy);font-size:1.2rem;margin-bottom:0.5rem;">{tier.title}</h3>
+            <p style="font-size:0.93rem;margin:0;">{tier.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

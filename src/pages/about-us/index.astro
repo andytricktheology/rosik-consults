@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+---
+<BaseLayout title="About Us — Rosik Consults Limited">
+  <PageHero
+    eyebrow="About Rosik Consults Limited"
+    title="Who We Are & What Drives Us"
+    subtitle="Explore our story, vision, mission, and leadership philosophy."
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'About Us' }]}
+  />
+
+  <section class="section section--soft">
+    <div class="container">
+      <div class="grid-3">
+        <a class="card reveal" href="/about-us/who-we-are/" style="padding:2rem;display:flex;flex-direction:column;gap:0.75rem;">
+          <div style="width:48px;height:48px;border-radius:12px;background:var(--grad-brand);color:#fff;display:grid;place-items:center;">
+            <Icon name="users" size={22} />
+          </div>
+          <h2 style="font-size:1.35rem;margin:0;color:var(--rcl-navy);">Who We Are</h2>
+          <p style="margin:0;color:var(--text-body);flex:1;">Discover how Rosik Consults Limited grew into a Customer First, one-stop-shop recovery and consulting firm.</p>
+          <span style="color:var(--rcl-red-deep);font-weight:700;display:inline-flex;align-items:center;gap:0.4rem;">Read more <Icon name="arrow-right" size={16} /></span>
+        </a>
+
+        <a class="card reveal reveal-delay-1" href="/about-us/our-vision/" style="padding:2rem;display:flex;flex-direction:column;gap:0.75rem;">
+          <div style="width:48px;height:48px;border-radius:12px;background:var(--grad-brand);color:#fff;display:grid;place-items:center;">
+            <Icon name="globe" size={22} />
+          </div>
+          <h2 style="font-size:1.35rem;margin:0;color:var(--rcl-navy);">Our Vision</h2>
+          <p style="margin:0;color:var(--text-body);flex:1;">We aspire to be the best recovery company in Ghana and Africa by 2030.</p>
+          <span style="color:var(--rcl-red-deep);font-weight:700;display:inline-flex;align-items:center;gap:0.4rem;">Read more <Icon name="arrow-right" size={16} /></span>
+        </a>
+
+        <a class="card reveal reveal-delay-2" href="/about-us/our-mission/" style="padding:2rem;display:flex;flex-direction:column;gap:0.75rem;">
+          <div style="width:48px;height:48px;border-radius:12px;background:var(--grad-brand);color:#fff;display:grid;place-items:center;">
+            <Icon name="shield" size={22} />
+          </div>
+          <h2 style="font-size:1.35rem;margin:0;color:var(--rcl-navy);">Our Mission</h2>
+          <p style="margin:0;color:var(--text-body);flex:1;">Offering clients a consistent cutting-edge in recovering their hard-earned money through unmatched quality service.</p>
+          <span style="color:var(--rcl-red-deep);font-weight:700;display:inline-flex;align-items:center;gap:0.4rem;">Read more <Icon name="arrow-right" size={16} /></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

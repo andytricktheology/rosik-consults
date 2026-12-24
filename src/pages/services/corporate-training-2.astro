@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+---
+<BaseLayout title="Corporate Training — Rosik Consults Limited">
+  <PageHero
+    eyebrow="Services"
+    title="Corporate Training"
+    subtitle="Robust, experienced training facilitators equipping teams across Ghana for peak performance."
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Services', href: '/services/' }, { label: 'Corporate Training' }]}
+  />
+
+  <section class="section section--soft">
+    <div class="container" style="max-width:940px;">
+      <article class="prose-card prose reveal">
+        <img
+          src="/images/service-training.jpg"
+          alt="Corporate Training workshop"
+          style="width:100%;height:300px;object-fit:cover;border-radius:var(--radius-md);margin-bottom:2rem;"
+        />
+        <p>
+          We rely on our expertise and robust, experienced training facilitators for corporate training in Ghana.
+        </p>
+        <p>
+          We have expertise in accounting, corporate governance, credit management, finance, marketing, HR and management consulting, customer service, system improvement, inventory, and taxation.
+        </p>
+
+        <h2>Training Disciplines</h2>
+        <div class="grid-2" style="margin-top:1.25rem;">
+          {[
+            'Accounting',
+            'Corporate Governance',
+            'Credit Management',
+            'Finance',
+            'Marketing',
+            'HR and Management Consulting',
+            'Customer Service',
+            'System Improvement',
+            'Inventory Management',
+            'Taxation',
+          ].map((item) => (
+            <div style="display:flex;align-items:center;gap:0.65rem;padding:0.85rem 1.1rem;background:var(--rcl-ice-soft);border-radius:var(--radius-sm);border-left:3px solid var(--rcl-red);">
+              <Icon name="check-circle" size={18} class="chk" />
+              <span style="font-weight:600;color:var(--rcl-navy);">{item}</span>
+            </div>
+          ))}
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <CtaBand
+    eyebrow="Build Capability"
+    title="Upskill Your Organization With RCL"
+    description="Request a tailored corporate training session for your finance, credit, customer service, or leadership team."
+    primaryLabel="Book a Consultation"
+    primaryHref="/contact/"
+  />
+</BaseLayout>
+<style>
+  :global(.chk) { color: var(--rcl-red-deep); flex-shrink: 0; }
+</style>

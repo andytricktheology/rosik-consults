@@ -1,0 +1,160 @@
+---
+import { SITE, NAV_ITEMS } from '../data/site';
+import Icon from './Icon.astro';
+
+const currentPath = Astro.url.pathname;
+const isActive = (href: string) => {
+  if (href === '/') return currentPath === '/';
+  return currentPath.startsWith(href);
+};
+---
+<div class="topbar">
+  <div class="container topbar__inner">
+    <div class="topbar__contact">
+      <a class="topbar__link" href={SITE.phones[0].href}>
+        <Icon name="phone" size={14} />
+        <span>{SITE.phones[0].label}</span>
+      </a>
+      <span class="topbar__dot" aria-hidden="true">•</span>
+      <a class="topbar__link" href={`mailto:${SITE.email}`}>
+        <Icon name="mail" size={14} />
+        <span>{SITE.email}</span>
+      </a>
+      <span class="topbar__dot" aria-hidden="true" style="display:none">•</span>
+    </div>
+    <div class="topbar__socials" aria-label="Social media">
+      {SITE.socials.map((s) => (
+        <a class="social-icon" href={s.href} aria-label={s.name} title={s.name}>
+          <Icon name={s.icon} size={14} />
+        </a>
+      ))}
+    </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="/" aria-label={`${SITE.name} Home`}>
+      <img class="brand__logo" src={SITE.logo} alt="Rosik Consults Limited Logo" width="60" height="60" />
+      <span class="brand__text">
+        <span class="brand__name">ROSIK CONSULTS</span>
+        <span class="brand__tag">Limited • Debt Recovery</span>
+      </span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Primary Navigation">
+      {NAV_ITEMS.map((item) => (
+        <div class="nav-item">
+          <a
+            class={`nav-link ${isActive(item.href) ? 'is-active' : ''}`}
+            href={item.href}
+            aria-haspopup={item.children ? 'true' : undefined}
+          >
+            <span>{item.label}</span>
+            {item.children && <Icon name="chevron-down" size={15} />}
+          </a>
+          {item.children && (
+            <div class="nav-dropdown" role="menu">
+              {item.children.map((sub) => (
+                <a href={sub.href} role="menuitem">{sub.label}</a>
+              ))}
+            </div>
+          )}
+        </div>
+      ))}
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn--primary btn--sm header-cta" href="/refer-a-debt/">
+        <span>Refer a Debt</span>
+        <Icon name="arrow-right" size={15} />
+      </a>
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle-btn"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <Icon name="menu" size={22} />
+      </button>
+    </div>
+  </div>
+  <div class="site-header__accent" aria-hidden="true"></div>
+</header>
+
+<!-- Mobile Drawer -->
+<div class="nav-mobile" id="mobile-menu" aria-hidden="true">
+  <div class="nav-mobile__panel" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <div class="nav-mobile__head">
+      <div class="brand">
+        <img class="brand__logo" src={SITE.logo} alt="" width="44" height="44" style="width:44px;height:44px;" />
+        <span class="brand__text">
+          <span class="brand__name">ROSIK CONSULTS</span>
+          <span class="brand__tag">Limited</span>
+        </span>
+      </div>
+      <button type="button" class="nav-mobile__close" id="nav-close-btn" aria-label="Close menu">
+        <Icon name="x" size={20} />
+      </button>
+    </div>
+
+    <ul class="nav-mobile__list">
+      {NAV_ITEMS.map((item) => (
+        <li>
+          <a href={item.href}>{item.label}</a>
+          {item.children && (
+            <ul class="nav-mobile__sub">
+              {item.children.map((sub) => (
+                <li><a href={sub.href}>{sub.label}</a></li>
+              ))}
+            </ul>
+          )}
+        </li>
+      ))}
+    </ul>
+
+    <a class="btn btn--primary" href="/refer-a-debt/" style="width:100%;margin-bottom:1.25rem;">
+      <span>Refer a Debt Default</span>
+      <Icon name="arrow-right" size={16} />
+    </a>
+
+    <div style="font-size:0.86rem;color:rgba(255,255,255,0.8);display:flex;flex-direction:column;gap:0.55rem;">
+      <a href={SITE.phones[0].href} style="color:#fff;display:flex;align-items:center;gap:0.5rem;">
+        <Icon name="phone" size={15} /> {SITE.phones[0].label}
+      </a>
+      <a href={`mailto:${SITE.email}`} style="color:#a8dcff;display:flex;align-items:center;gap:0.5rem;">
+        <Icon name="mail" size={15} /> {SITE.email}
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const toggleBtn = document.getElementById('nav-toggle-btn');
+  const closeBtn = document.getElementById('nav-close-btn');
+  const drawer = document.getElementById('mobile-menu');
+
+  const openMenu = () => {
+    drawer?.classList.add('is-open');
+    drawer?.setAttribute('aria-hidden', 'false');
+    toggleBtn?.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  };
+  const closeMenu = () => {
+    drawer?.classList.remove('is-open');
+    drawer?.setAttribute('aria-hidden', 'true');
+    toggleBtn?.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  };
+
+  toggleBtn?.addEventListener('click', openMenu);
+  closeBtn?.addEventListener('click', closeMenu);
+  drawer?.addEventListener('click', (e) => {
+    if (e.target === drawer) closeMenu();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && drawer?.classList.contains('is-open')) closeMenu();
+  });
+</script>

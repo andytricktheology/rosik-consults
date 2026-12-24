@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+---
+<BaseLayout title="Strategic Business Unit — Rosik Consults Limited">
+  <PageHero
+    eyebrow="Nationwide Coverage"
+    title="Strategic Business Unit"
+    subtitle="Serving clients across all sixteen (16) regions of Ghana with integrated professional services."
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Strategic Business Unit' }]}
+  />
+
+  <section class="section section--soft">
+    <div class="container" style="max-width:960px;">
+      <article class="prose-card prose reveal">
+        <img
+          src="/images/post-sbu-chess.webp"
+          alt="Strategic Business Unit planning"
+          style="width:100%;max-height:340px;object-fit:cover;border-radius:var(--radius-md);margin-bottom:2rem;"
+        />
+        <h2>Overview</h2>
+        <p>
+          Across Ghana (sixteen regions), we partner with our valued customers whenever – wherever providing the right platform and support through our strategic business units: <strong>debt recovery, credit management, corporate training, accounting, auditing, financial advice, legal services, HR, and management consulting.</strong>
+        </p>
+        <p>
+          Read the full breakdown of all eight business units in our published overview:
+        </p>
+        <a class="btn btn--blue" href="/2023/06/21/strategic-business-unit/">Read Full SBU Breakdown</a>
+      </article>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
