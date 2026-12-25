@@ -49,7 +49,7 @@ npm run build
 npx wrangler deploy
 ```
 
-The `name` in `wrangler.jsonc` (`rosik-consults`) must match the Worker's name in the
+The `name` in `wrangler.jsonc` (`rosik-consults-limited`) must match the Worker's name in the
 dashboard — otherwise the deploy updates a different Worker than the one your domain is
 bound to.
 

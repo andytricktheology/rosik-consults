@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "rosik-consults",
+  "name": "rosik-consults-limited",
   "compatibility_date": "2026-07-01",
   "main": "src/worker.ts",
   "assets": {
